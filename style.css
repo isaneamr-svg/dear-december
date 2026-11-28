@@ -65,7 +65,7 @@ p {
     margin: 35px auto;
 }
 
-/* Rodapé */
+/* Rodapé geral */
 
 footer {
     margin-top: auto;
@@ -97,8 +97,8 @@ button {
 
 .seletor-cores {
     display: grid;
-
     grid-template-columns: repeat(3, 60px);
+
     justify-content: center;
     justify-items: center;
     align-items: center;
@@ -148,7 +148,7 @@ button {
     display: none;
 }
 
-/* Campo para nome da árvore */
+/* Campo para nome */
 
 .campo-nome {
     width: 100%;
@@ -170,4 +170,52 @@ button {
 
 .campo-nome:focus {
     outline: 2px solid var(--dourado);
+}
+
+/* Página de identificação da árvore */
+
+.pagina-nome {
+    padding-top: 45px;
+}
+
+.pagina-nome .conteudo {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+}
+
+.arvore-escolhida {
+    flex: 1;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: clamp(180px, 40vh, 350px);
+}
+
+/* Rodapé da página do nome */
+
+.rodape-nome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: auto;
+    padding-bottom: calc(15px + env(safe-area-inset-bottom));
+}
+
+.rodape-nome .campo-nome {
+    margin-top: 0;
+}
+
+.rodape-nome button {
+    width: 100%;
+    max-width: 320px;
+}
+
+.rodape-nome #aviso {
+    font-size: 14px;
 }
