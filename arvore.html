@@ -198,6 +198,12 @@
             overflow-wrap: anywhere;
             margin: 15px 0 0;
         }
+
+        .aviso-teste {
+            color: #D5A326;
+            font-size: 13px;
+            margin-top: 5px;
+        }
     </style>
 </head>
 
@@ -317,6 +323,9 @@
         const parametros = new URLSearchParams(window.location.search);
         const arvoreId = parametros.get("id");
 
+        // O modo de teste só é ativado quando existe teste=mensagem na URL.
+        const modoTeste = parametros.get("teste") === "mensagem";
+
         const dataLiberacao = new Date(
             "2026-12-25T00:00:00-03:00"
         );
@@ -364,6 +373,15 @@
             const inicio = paginaAtual * 9;
             const itens = enfeites.slice(inicio, inicio + 9);
 
+            // Se a árvore estiver vazia, cria um enfeite fictício
+            // apenas para permitir visualizar a mensagem de teste.
+            if (modoTeste && enfeites.length === 0 && paginaAtual === 0) {
+                itens.push({
+                    id: "previa",
+                    modelo: "estrela"
+                });
+            }
+
             desenharLinha(linhaTopo, itens.slice(8, 9));
             desenharLinha(linhaTerceira, itens.slice(6, 8));
             desenharLinha(linhaSegunda, itens.slice(3, 6));
@@ -382,7 +400,10 @@
 
             navegacao.hidden = totalPaginas <= 1;
 
-            if (enfeites.length === 0) {
+            if (modoTeste) {
+                contador.textContent =
+                    "prévia de teste: toque no enfeite para abrir a mensagem.";
+            } else if (enfeites.length === 0) {
                 contador.textContent =
                     "sua árvore está pronta para receber enfeites!";
             } else if (enfeites.length === 1) {
@@ -415,9 +436,37 @@
             conteudoModal.append(abertura, data, revelacao);
         }
 
+        function mostrarMensagemDeTeste() {
+            modalTitulo.textContent = "um carinho para você";
+
+            conteudoModal.replaceChildren();
+
+            const remetente = document.createElement("p");
+            remetente.className = "modal-remetente";
+            remetente.textContent = "com carinho, alguém especial";
+
+            const texto = document.createElement("p");
+            texto.className = "modal-texto";
+            texto.textContent =
+                "Que seu Natal seja cheio de amor, alegria e momentos inesquecíveis. Você merece tudo de mais bonito! ❤️";
+
+            const avisoTeste = document.createElement("p");
+            avisoTeste.className = "aviso-teste";
+            avisoTeste.textContent = "prévia de demonstração";
+
+            conteudoModal.append(remetente, texto, avisoTeste);
+        }
+
         async function abrirMensagem(item) {
             modalEnfeite.textContent = modelos[item.modelo] || "🎀";
             modalFundo.hidden = false;
+
+            // A prévia mostra um exemplo fictício, sem consultar ou
+            // alterar as mensagens verdadeiras do Supabase.
+            if (modoTeste) {
+                mostrarMensagemDeTeste();
+                return;
+            }
 
             if (Date.now() < dataLiberacao.getTime()) {
                 mostrarMensagemBloqueada();
@@ -504,7 +553,6 @@
 
             linkArvore = window.location.href;
 
-            // Verifica se a árvore aberta pertence a este navegador.
             const arvoreSalva = localStorage.getItem(
                 "dearDecemberArvoreId"
             );
@@ -534,6 +582,11 @@
                 0,
                 Math.ceil(enfeites.length / 9) - 1
             );
+
+            if (modoTeste) {
+                aviso.textContent =
+                    "modo de prévia ativado: as mensagens verdadeiras continuam protegidas.";
+            }
 
             mostrarPagina();
         }
