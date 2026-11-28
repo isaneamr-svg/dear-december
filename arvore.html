@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>minha árvore | dear december</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="conteudo">
+
+        <h1 id="tituloArvore">minha árvore</h1>
+
+        <p>um natal cheio de carinho começa aqui</p>
+
+        <div class="arvore-escolhida" id="arvore">
+            🎄
+        </div>
+
+    </main>
+
+    <script>
+        const nome = localStorage.getItem("dearDecemberNome");
+        const cor = localStorage.getItem("dearDecemberCor");
+
+        if (nome) {
+            document.querySelector("#tituloArvore").textContent =
+                "árvore de " + nome;
+        }
+
+        if (cor) {
+            document.querySelector("#arvore").textContent = cor;
+        }
+    </script>
+
+</body>
+
+</html>
