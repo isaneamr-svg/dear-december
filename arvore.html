@@ -47,10 +47,15 @@
         }
 
         .navegacao-arvores button {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            font-size: 22px;
+            width: 45px;
+            height: 45px;
+            border-radius: 5px;
+            background: #F02D46;
+            color: #FFF0D5;
+            border: none;
+            font-family: Georgia, serif;
+            font-size: 28px;
+            cursor: pointer;
         }
 
         .navegacao-arvores button:disabled {
@@ -62,6 +67,24 @@
             min-width: 65px;
             text-align: center;
         }
+
+        footer.rodape-arvore {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            margin-top: auto;
+            padding-bottom: calc(15px + env(safe-area-inset-bottom));
+        }
+
+        footer.rodape-arvore button {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            margin: 0;
+            line-height: 1.4;
+        }
     </style>
 </head>
 
@@ -71,11 +94,14 @@
 
         <h1 id="tituloArvore">carregando árvore...</h1>
 
-        <div class="pagina-enfeites" id="paginaEnfeites">
+        <div class="pagina-enfeites">
 
             <div class="linha-enfeites" id="linhaTopo"></div>
+
             <div class="linha-enfeites" id="linhaTerceira"></div>
+
             <div class="linha-enfeites" id="linhaSegunda"></div>
+
             <div class="linha-enfeites" id="linhaBase"></div>
 
             <div class="arvore-base" id="arvore">🎄</div>
@@ -175,13 +201,19 @@
             const inicio = paginaAtual * 9;
             const itens = enfeites.slice(inicio, inicio + 9);
 
+            // Organização de cima para baixo:
+            // 1, 2, 3 e 3 enfeites.
             // Os enfeites são preenchidos de baixo para cima.
+
             desenharLinha(linhaTopo, itens.slice(8, 9));
             desenharLinha(linhaTerceira, itens.slice(6, 8));
             desenharLinha(linhaSegunda, itens.slice(3, 6));
             desenharLinha(linhaBase, itens.slice(0, 3));
 
-            const totalPaginas = Math.max(1, Math.ceil(enfeites.length / 9));
+            const totalPaginas = Math.max(
+                1,
+                Math.ceil(enfeites.length / 9)
+            );
 
             numeroArvore.textContent =
                 (paginaAtual + 1) + " / " + totalPaginas;
@@ -203,7 +235,8 @@
                 arvore.hidden = true;
                 botaoCompartilhar.hidden = true;
                 botaoEnfeite.hidden = true;
-                aviso.textContent = "não encontramos o identificador desta árvore.";
+                aviso.textContent =
+                    "não encontramos o identificador desta árvore.";
                 return;
             }
 
@@ -218,7 +251,8 @@
                 arvore.hidden = true;
                 botaoCompartilhar.hidden = true;
                 botaoEnfeite.hidden = true;
-                aviso.textContent = "não foi possível carregar esta árvore.";
+                aviso.textContent =
+                    "não foi possível carregar esta árvore.";
                 return;
             }
 
@@ -236,12 +270,17 @@
 
             if (error) {
                 console.error(error);
-                aviso.textContent = "não foi possível carregar os enfeites.";
+                aviso.textContent =
+                    "não foi possível carregar os enfeites.";
                 return;
             }
 
             enfeites = data || [];
-            paginaAtual = Math.max(0, Math.ceil(enfeites.length / 9) - 1);
+
+            paginaAtual = Math.max(
+                0,
+                Math.ceil(enfeites.length / 9) - 1
+            );
 
             mostrarPagina();
         }
