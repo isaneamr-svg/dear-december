@@ -29,6 +29,8 @@
             maxlength="30"
         >
 
+        <p id="aviso" style="margin-top: 15px;"></p>
+
     </main>
 
     <footer>
@@ -48,13 +50,14 @@
             const nome = document.querySelector("#nomeArvore").value.trim();
 
             if (!nome) {
-                alert("escreva seu nome primeiro!");
+                document.querySelector("#aviso").textContent =
+                    "escreva seu nome primeiro!";
                 return;
             }
 
             localStorage.setItem("dearDecemberNome", nome);
 
-            alert("nome salvo! 🎄");
+            window.location.href = "./arvore.html";
         });
     </script>
 
