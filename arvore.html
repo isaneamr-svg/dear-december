@@ -9,19 +9,29 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="pagina-arvore">
 
     <main class="conteudo">
 
-        <h1 id="tituloArvore">minha árvore</h1>
-
-        <p>um natal cheio de carinho começa aqui</p>
+        <h1 id="tituloArvore">árvore de ...</h1>
 
         <div class="arvore-escolhida" id="arvore">
             🎄
         </div>
 
+        <p class="contador-enfeites" id="contador">
+            0 pessoas enviaram enfeites
+        </p>
+
     </main>
+
+    <footer class="rodape-arvore">
+
+        <button type="button" id="botaoCompartilhar">
+            compartilhe sua árvore para obter enfeites
+        </button>
+
+    </footer>
 
     <script>
         const nome = localStorage.getItem("dearDecemberNome");
@@ -35,6 +45,29 @@
         if (cor) {
             document.querySelector("#arvore").textContent = cor;
         }
+
+        document.querySelector("#botaoCompartilhar").addEventListener("click", async () => {
+
+            const link = window.location.href;
+
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: "minha árvore | dear december",
+                        text: "Venha deixar um enfeite na minha árvore de Natal!",
+                        url: link
+                    });
+                } else {
+                    await navigator.clipboard.writeText(link);
+                    alert("Link da sua árvore copiado!");
+                }
+            } catch (erro) {
+                if (erro.name !== "AbortError") {
+                    alert("Não foi possível compartilhar. Tente novamente!");
+                }
+            }
+
+        });
     </script>
 
 </body>
