@@ -13,15 +13,17 @@
 
     <main class="conteudo">
 
-        <h1 id="tituloArvore">árvore de ...</h1>
+        <h1 id="tituloArvore">carregando árvore...</h1>
 
         <div class="arvore-escolhida" id="arvore">
             🎄
         </div>
 
         <p class="contador-enfeites" id="contador">
-            0 pessoas enviaram enfeites
+            sua árvore está pronta para receber enfeites!
         </p>
+
+        <p id="aviso"></p>
 
     </main>
 
@@ -33,41 +35,71 @@
 
     </footer>
 
-    <script>
-        const nome = localStorage.getItem("dearDecemberNome");
-        const cor = localStorage.getItem("dearDecemberCor");
+    <script type="module">
+        import { supabase } from "./supabase.js";
 
-        if (nome) {
-            document.querySelector("#tituloArvore").textContent =
-                "árvore de " + nome;
+        const titulo = document.querySelector("#tituloArvore");
+        const arvore = document.querySelector("#arvore");
+        const aviso = document.querySelector("#aviso");
+        const botaoCompartilhar = document.querySelector("#botaoCompartilhar");
+
+        const parametros = new URLSearchParams(window.location.search);
+        const arvoreId = parametros.get("id");
+
+        let linkArvore = window.location.href;
+
+        async function carregarArvore() {
+
+            if (!arvoreId) {
+                titulo.textContent = "árvore não encontrada";
+                arvore.textContent = "";
+                aviso.textContent = "não encontramos o identificador desta árvore.";
+                botaoCompartilhar.hidden = true;
+                return;
+            }
+
+            const { data, error } = await supabase
+                .from("arvores")
+                .select("id, nome, cor")
+                .eq("id", arvoreId)
+                .single();
+
+            if (error || !data) {
+                titulo.textContent = "árvore não encontrada";
+                arvore.textContent = "";
+                aviso.textContent = "não foi possível carregar esta árvore.";
+                botaoCompartilhar.hidden = true;
+                return;
+            }
+
+            titulo.textContent = "árvore de " + data.nome;
+            arvore.textContent = data.cor;
+
+            linkArvore = window.location.href;
         }
 
-        if (cor) {
-            document.querySelector("#arvore").textContent = cor;
-        }
-
-        document.querySelector("#botaoCompartilhar").addEventListener("click", async () => {
-
-            const link = window.location.href;
+        botaoCompartilhar.addEventListener("click", async () => {
 
             try {
                 if (navigator.share) {
                     await navigator.share({
                         title: "minha árvore | dear december",
                         text: "Venha deixar um enfeite na minha árvore de Natal!",
-                        url: link
+                        url: linkArvore
                     });
                 } else {
-                    await navigator.clipboard.writeText(link);
-                    alert("Link da sua árvore copiado!");
+                    await navigator.clipboard.writeText(linkArvore);
+                    aviso.textContent = "link da sua árvore copiado!";
                 }
             } catch (erro) {
                 if (erro.name !== "AbortError") {
-                    alert("Não foi possível compartilhar. Tente novamente!");
+                    aviso.textContent = "não foi possível compartilhar. tente novamente!";
                 }
             }
 
         });
+
+        carregarArvore();
     </script>
 
 </body>
