@@ -16,80 +16,24 @@
 
 body {
     position: relative;
-    isolation: isolate;
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
+
     background-color: var(--verde);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23FFF0D5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='.48'%3E%3Cg transform='translate(48 52)'%3E%3Cpath d='M0 -17 V17 M-14.7 -8.5 L14.7 8.5 M-14.7 8.5 L14.7 -8.5 M0 -17 l-4 5 M0 -17 l4 5 M0 17 l-4 -5 M0 17 l4 -5 M-14.7 -8.5 l6 0 M-14.7 -8.5 l2 5 M14.7 8.5 l-6 0 M14.7 8.5 l-2 -5 M-14.7 8.5 l6 0 M-14.7 8.5 l2 -5 M14.7 -8.5 l-6 0 M14.7 -8.5 l-2 5'/%3E%3C/g%3E%3Cg transform='translate(210 105) scale(.75) rotate(18)'%3E%3Cpath d='M0 -17 V17 M-14.7 -8.5 L14.7 8.5 M-14.7 8.5 L14.7 -8.5 M0 -17 l-4 5 M0 -17 l4 5 M0 17 l-4 -5 M0 17 l4 -5 M-14.7 -8.5 l6 0 M-14.7 -8.5 l2 5 M14.7 8.5 l-6 0 M14.7 8.5 l-2 -5 M-14.7 8.5 l6 0 M-14.7 8.5 l2 -5 M14.7 -8.5 l-6 0 M14.7 -8.5 l-2 5'/%3E%3C/g%3E%3Cg transform='translate(105 235) scale(.9) rotate(12)'%3E%3Cpath d='M0 -17 V17 M-14.7 -8.5 L14.7 8.5 M-14.7 8.5 L14.7 -8.5 M0 -17 l-4 5 M0 -17 l4 5 M0 17 l-4 -5 M0 17 l4 -5 M-14.7 -8.5 l6 0 M-14.7 -8.5 l2 5 M14.7 8.5 l-6 0 M14.7 8.5 l-2 -5 M-14.7 8.5 l6 0 M-14.7 8.5 l2 -5 M14.7 -8.5 l-6 0 M14.7 -8.5 l-2 5'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23D5A326' stroke-width='1.4' stroke-linecap='round' opacity='.55'%3E%3Cg transform='translate(260 245) scale(.65) rotate(25)'%3E%3Cpath d='M0 -17 V17 M-14.7 -8.5 L14.7 8.5 M-14.7 8.5 L14.7 -8.5 M0 -17 l-4 5 M0 -17 l4 5 M0 17 l-4 -5 M0 17 l4 -5 M-14.7 -8.5 l6 0 M-14.7 -8.5 l2 5 M14.7 8.5 l-6 0 M14.7 8.5 l-2 -5 M-14.7 8.5 l6 0 M-14.7 8.5 l2 -5 M14.7 -8.5 l-6 0 M14.7 -8.5 l-2 5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+    background-size: 300px 300px;
+    background-position: center top;
+    background-attachment: scroll;
+
     color: var(--offwhite);
     font-family: Georgia, serif;
     text-align: center;
     padding: 65px 20px 30px;
-    overflow-x: hidden;
-}
-
-/* Decoração natalina do fundo */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.8;
-
-    background-image:
-        radial-gradient(circle, #FFF0D5 1.5px, transparent 2px),
-        radial-gradient(circle, #D5A326 2px, transparent 2.5px),
-        radial-gradient(circle, #D21F35 2px, transparent 2.5px),
-        radial-gradient(circle, #FFF0D5 1px, transparent 1.5px),
-        radial-gradient(circle, #D5A326 1px, transparent 1.5px);
-
-    background-size:
-        113px 137px,
-        167px 181px,
-        223px 197px,
-        79px 103px,
-        131px 109px;
-
-    background-position:
-        12px 25px,
-        55px 80px,
-        110px 35px,
-        30px 70px,
-        90px 120px;
-
-    background-repeat: repeat;
-}
-
-/* Pequenos flocos de neve */
-body::after {
-    content: "❄     ✦          ❄          ✧       ❄";
-    position: fixed;
-    top: 12px;
-    left: 0;
-    width: 100%;
-    z-index: -1;
-    pointer-events: none;
-    color: var(--offwhite);
-    opacity: 0.35;
-    font-size: 17px;
-    letter-spacing: 12px;
-    white-space: nowrap;
-}
-
-.conteudo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-h1 {
-    font-size: 48px;
-    font-weight: normal;
-    letter-spacing: 2px;
-    color: var(--offwhite);
-    margin-bottom: 18px;
 }
 
 /* Título da página inicial */
@@ -99,6 +43,14 @@ body:not(.pagina-criar):not(.pagina-nome):not(.pagina-arvore) h1 {
     font-size: clamp(32px, 9vw, 48px);
     letter-spacing: 0;
     white-space: nowrap;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: var(--offwhite);
+    margin-bottom: 18px;
 }
 
 p {
