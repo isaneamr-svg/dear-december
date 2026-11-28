@@ -7,6 +7,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>crie sua árvore | dear december</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .pagina-criar {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .pagina-criar .conteudo {
+            flex: 1;
+            width: 100%;
+            padding: 28px 20px 10px;
+            display: grid;
+            grid-template-rows: auto auto 1fr;
+            justify-items: center;
+            align-items: start;
+        }
+
+        .pagina-criar h1 {
+            font-size: 32px;
+            text-align: center;
+        }
+
+        .pagina-criar p {
+            font-size: 16px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .pagina-criar .seletor-cores {
+            width: 100%;
+            max-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            justify-items: center;
+            align-items: center;
+            align-self: center;
+            gap: 22px;
+            margin: 0 auto;
+        }
+
+        .pagina-criar .cor-opcao {
+            width: 65px;
+            height: 65px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            font-size: 36px;
+        }
+
+        .pagina-criar .cor-opcao.selecionada {
+            border-color: var(--offwhite);
+            background-color: rgba(255, 240, 213, 0.12);
+        }
+
+        .pagina-criar #rodapeCriar {
+            width: 100%;
+            margin-top: 0;
+            padding: 15px 20px 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pagina-criar #rodapeCriar[hidden] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body class="pagina-criar">
