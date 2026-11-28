@@ -16,6 +16,8 @@
     box-sizing: border-box;
 }
 
+/* Configurações gerais */
+
 body {
     min-height: 100vh;
     min-height: 100svh;
@@ -56,14 +58,14 @@ p {
     color: var(--verde);
 }
 
-/* Árvore */
+/* Árvore da página inicial */
 
 .arvore {
     font-size: 190px;
     margin: 35px auto;
 }
 
-/* Rodapé */
+/* Rodapé da página inicial */
 
 footer {
     margin-top: auto;
@@ -73,7 +75,7 @@ footer {
     padding-bottom: calc(15px + env(safe-area-inset-bottom));
 }
 
-/* Botão */
+/* Botões gerais */
 
 button {
     background-color: var(--vermelho);
@@ -89,4 +91,41 @@ button {
 
     appearance: none;
     -webkit-appearance: none;
+}
+
+/* Seleção das cores */
+
+.seletor-cores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+
+    margin-top: 45px;
+    max-width: 300px;
+    width: 100%;
+}
+
+.cor-opcao {
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    width: 60px;
+    height: 60px;
+
+    padding: 0;
+    font-size: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Cor selecionada */
+
+.cor-opcao.selecionada {
+    border: 2px solid var(--dourado);
+    transform: scale(1.1);
 }
