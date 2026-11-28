@@ -1,6 +1,4 @@
 
-/* DEAR DECEMBER — Identidade visual */
-
 :root {
     --vermelho: #B51F36;
     --verde: #176B42;
@@ -9,8 +7,6 @@
     --pessego: #E5BFA0;
     --marrom: #693D2C;
 }
-
-/* Configurações gerais */
 
 * {
     margin: 0;
@@ -23,10 +19,8 @@ body {
     color: var(--marrom);
     font-family: Georgia, serif;
     text-align: center;
-    padding: 80px 20px;
+    padding: 65px 20px;
 }
-
-/* Título principal */
 
 h1 {
     font-size: 48px;
@@ -36,9 +30,23 @@ h1 {
     margin-bottom: 18px;
 }
 
-/* Frase de apresentação */
-
 p {
     font-size: 16px;
     color: var(--verde);
+}
+
+.arvore {
+    font-size: 150px;
+    margin: 35px auto;
+}
+
+button {
+    background-color: var(--vermelho);
+    color: var(--baunilha);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
 }
