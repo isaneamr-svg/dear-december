@@ -20,6 +20,7 @@
 
         .opcao-enfeite {
             background: transparent;
+            color: #FFF0D5;
             border: 2px solid #FFF0D5;
             border-radius: 12px;
             padding: 12px;
@@ -44,6 +45,10 @@
             border-radius: 10px;
             font: inherit;
             resize: vertical;
+        }
+
+        #aviso {
+            text-align: center;
         }
     </style>
 </head>
@@ -171,18 +176,16 @@
                 return;
             }
 
-            aviso.textContent = "seu enfeite foi enviado com carinho! ❤️";
+            aviso.textContent =
+                "seu enfeite foi enviado com muito carinho! ❤️";
 
-            mensagem.value = "";
-            remetente.value = "";
-            modeloEscolhido = null;
+            botao.hidden = true;
 
-            opcoes.forEach((item) => {
-                item.classList.remove("selecionado");
-                item.setAttribute("aria-pressed", "false");
-            });
+            setTimeout(() => {
+                window.location.href =
+                    "./arvore.html?id=" + encodeURIComponent(arvoreId);
+            }, 2000);
 
-            botao.disabled = false;
         });
     </script>
 
