@@ -41,12 +41,14 @@ p {
 }
 
 button {
-    background-color: var(--vermelho);
-    color: var(--baunilha);
-    border: none;
-    padding: 15px 30px;
+    background-color: #B51F36;
+    color: #FFF0D5;
+    border: 2px solid #B51F36;
+    padding: 16px 34px;
     border-radius: 30px;
     font-family: Georgia, serif;
-    font-size: 16px;
+    font-size: 17px;
     cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
 }
