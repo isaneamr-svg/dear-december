@@ -19,11 +19,18 @@
 }
 
 body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
     background-color: var(--baunilha);
     color: var(--marrom);
     font-family: Georgia, serif;
     text-align: center;
-    padding: 65px 20px;
+
+    padding: 65px 20px 35px;
 }
 
 /* Título */
@@ -53,14 +60,19 @@ p {
 /* Botão */
 
 button {
-    background-color: #B51F36;
-    color: #FFF0D5;
-    border: 2px solid #B51F36;
+    margin-top: auto;
+
+    background-color: var(--vermelho);
+    color: var(--baunilha);
+    border: 2px solid var(--vermelho);
+
     padding: 16px 34px;
     border-radius: 30px;
+
     font-family: Georgia, serif;
     font-size: 17px;
     cursor: pointer;
+
     appearance: none;
     -webkit-appearance: none;
 }
