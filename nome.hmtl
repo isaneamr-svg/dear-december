@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sua árvore | dear december</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="conteudo">
+
+        <h1>sua árvore</h1>
+
+        <p>essa árvore pertence a</p>
+
+        <div class="arvore-escolhida" id="arvoreEscolhida">
+            🎄
+        </div>
+
+        <input
+            class="campo-nome"
+            type="text"
+            id="nomeArvore"
+            placeholder="seu nome"
+            maxlength="30"
+        >
+
+    </main>
+
+    <footer>
+        <button type="button" id="botaoCriar">
+            criar minha árvore
+        </button>
+    </footer>
+
+    <script>
+        const cor = localStorage.getItem("dearDecemberCor");
+
+        if (cor) {
+            document.querySelector("#arvoreEscolhida").textContent = cor;
+        }
+
+        document.querySelector("#botaoCriar").addEventListener("click", () => {
+            const nome = document.querySelector("#nomeArvore").value.trim();
+
+            if (!nome) {
+                alert("escreva seu nome primeiro!");
+                return;
+            }
+
+            localStorage.setItem("dearDecemberNome", nome);
+
+            alert("nome salvo! 🎄");
+        });
+    </script>
+
+</body>
+
+</html>
