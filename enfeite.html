@@ -7,6 +7,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>escreva sua mensagem | dear december</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .seletor-enfeites {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+            max-width: 340px;
+            margin: 20px auto;
+        }
+
+        .opcao-enfeite {
+            background: transparent;
+            border: 2px solid #FFF0D5;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .opcao-enfeite.selecionado {
+            background: #D5A326;
+            border-color: #D5A326;
+        }
+
+        .titulo-enfeites {
+            margin-top: 22px;
+        }
+
+        .campo-mensagem {
+            width: 100%;
+            max-width: 340px;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 10px;
+            font: inherit;
+            resize: vertical;
+        }
+    </style>
 </head>
 
 <body class="pagina-nome">
@@ -30,12 +69,29 @@
         >
 
         <textarea
-            class="campo-nome"
+            class="campo-mensagem"
             id="mensagem"
             placeholder="sua mensagem..."
             maxlength="500"
             rows="5"
         ></textarea>
+
+        <p class="titulo-enfeites">escolha seu enfeite</p>
+
+        <div class="seletor-enfeites">
+
+            <button class="opcao-enfeite" data-modelo="bolinha" type="button">🔴</button>
+            <button class="opcao-enfeite" data-modelo="estrela" type="button">⭐</button>
+            <button class="opcao-enfeite" data-modelo="laço" type="button">🎀</button>
+            <button class="opcao-enfeite" data-modelo="sino" type="button">🔔</button>
+            <button class="opcao-enfeite" data-modelo="floco" type="button">❄️</button>
+            <button class="opcao-enfeite" data-modelo="meia" type="button">🧦</button>
+            <button class="opcao-enfeite" data-modelo="doce" type="button">🍬</button>
+            <button class="opcao-enfeite" data-modelo="vela" type="button">🕯️</button>
+            <button class="opcao-enfeite" data-modelo="anjo" type="button">🪽</button>
+            <button class="opcao-enfeite" data-modelo="presente" type="button">🎁</button>
+
+        </div>
 
         <p id="aviso"></p>
 
@@ -55,6 +111,24 @@
         const mensagem = document.querySelector("#mensagem");
         const aviso = document.querySelector("#aviso");
         const botao = document.querySelector("#botaoEnviar");
+        const opcoes = document.querySelectorAll(".opcao-enfeite");
+
+        let modeloEscolhido = null;
+
+        opcoes.forEach((opcao) => {
+            opcao.addEventListener("click", () => {
+
+                opcoes.forEach((item) => {
+                    item.classList.remove("selecionado");
+                    item.setAttribute("aria-pressed", "false");
+                });
+
+                opcao.classList.add("selecionado");
+                opcao.setAttribute("aria-pressed", "true");
+
+                modeloEscolhido = opcao.dataset.modelo;
+            });
+        });
 
         botao.addEventListener("click", async () => {
 
@@ -71,6 +145,11 @@
                 return;
             }
 
+            if (!modeloEscolhido) {
+                aviso.textContent = "escolha um modelo de enfeite!";
+                return;
+            }
+
             botao.disabled = true;
             aviso.textContent = "enviando seu enfeite...";
 
@@ -80,7 +159,8 @@
                     {
                         arvore_id: arvoreId,
                         mensagem: texto,
-                        remetente: nome || null
+                        remetente: nome || null,
+                        modelo: modeloEscolhido
                     }
                 ]);
 
@@ -92,12 +172,19 @@
             }
 
             aviso.textContent = "seu enfeite foi enviado com carinho! ❤️";
+
             mensagem.value = "";
             remetente.value = "";
+            modeloEscolhido = null;
+
+            opcoes.forEach((item) => {
+                item.classList.remove("selecionado");
+                item.setAttribute("aria-pressed", "false");
+            });
+
             botao.disabled = false;
         });
     </script>
 
 </body>
-
 </html>
