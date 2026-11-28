@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
 :root {
     --vermelho: #F02D46;
     --verde: #246B46;
@@ -38,9 +40,13 @@ h1 {
     margin-bottom: 18px;
 }
 
-/* Título da capa */
+/* Título da página inicial */
 body:not(.pagina-criar):not(.pagina-nome):not(.pagina-arvore) h1 {
-    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 9vw, 48px);
+    letter-spacing: 0;
+    white-space: nowrap;
 }
 
 p {
@@ -195,8 +201,9 @@ button {
 }
 
 .pagina-arvore h1 {
+    font-family: 'Playfair Display', serif;
     font-size: 36px;
-    font-weight: bold;
+    font-weight: 700;
     margin-top: 10px;
     margin-bottom: 0;
 }
