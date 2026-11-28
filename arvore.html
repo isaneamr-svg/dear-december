@@ -29,6 +29,10 @@
 
     <footer class="rodape-arvore">
 
+        <button type="button" id="botaoEnfeite">
+            deixar um enfeite
+        </button>
+
         <button type="button" id="botaoCompartilhar">
             compartilhe sua árvore para obter enfeites
         </button>
@@ -41,6 +45,8 @@
         const titulo = document.querySelector("#tituloArvore");
         const arvore = document.querySelector("#arvore");
         const aviso = document.querySelector("#aviso");
+
+        const botaoEnfeite = document.querySelector("#botaoEnfeite");
         const botaoCompartilhar = document.querySelector("#botaoCompartilhar");
 
         const parametros = new URLSearchParams(window.location.search);
@@ -55,6 +61,7 @@
                 arvore.textContent = "";
                 aviso.textContent = "não encontramos o identificador desta árvore.";
                 botaoCompartilhar.hidden = true;
+                botaoEnfeite.hidden = true;
                 return;
             }
 
@@ -69,6 +76,7 @@
                 arvore.textContent = "";
                 aviso.textContent = "não foi possível carregar esta árvore.";
                 botaoCompartilhar.hidden = true;
+                botaoEnfeite.hidden = true;
                 return;
             }
 
@@ -77,6 +85,10 @@
 
             linkArvore = window.location.href;
         }
+
+        botaoEnfeite.addEventListener("click", () => {
+            window.location.href = "./enfeite.html?id=" + encodeURIComponent(arvoreId);
+        });
 
         botaoCompartilhar.addEventListener("click", async () => {
 
