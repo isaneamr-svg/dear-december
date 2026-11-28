@@ -93,7 +93,7 @@ button {
     -webkit-appearance: none;
 }
 
-/* Seleção das cores */
+/* Grade das nove opções */
 
 .seletor-cores {
     display: grid;
@@ -141,11 +141,10 @@ button {
 /* Botão continuar */
 
 .botao-continuar {
-    margin-top: 55px;
     min-width: 190px;
 }
 
-.botao-continuar[hidden] {
+#rodapeCriar[hidden] {
     display: none;
 }
 
