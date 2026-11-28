@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>deixe um enfeite | dear december</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pagina-nome">
+
+    <main class="conteudo">
+
+        <h1>um enfeite para você</h1>
+
+        <p>deixe uma mensagem especial para esta árvore</p>
+
+    </main>
+
+    <footer class="rodape-nome">
+
+        <input
+            class="campo-nome"
+            type="text"
+            id="remetente"
+            placeholder="seu nome (opcional)"
+            maxlength="30"
+        >
+
+        <textarea
+            class="campo-nome"
+            id="mensagem"
+            placeholder="escreva sua mensagem..."
+            maxlength="500"
+            rows="5"
+        ></textarea>
+
+        <p id="aviso"></p>
+
+        <button type="button" id="botaoEnviar">
+            enviar meu enfeite
+        </button>
+
+    </footer>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        const parametros = new URLSearchParams(window.location.search);
+        const arvoreId = parametros.get("id");
+
+        const remetente = document.querySelector("#remetente");
+        const mensagem = document.querySelector("#mensagem");
+        const aviso = document.querySelector("#aviso");
+        const botao = document.querySelector("#botaoEnviar");
+
+        botao.addEventListener("click", async () => {
+
+            const texto = mensagem.value.trim();
+            const nome = remetente.value.trim();
+
+            if (!arvoreId) {
+                aviso.textContent = "não encontramos esta árvore.";
+                return;
+            }
+
+            if (!texto) {
+                aviso.textContent = "escreva uma mensagem primeiro!";
+                return;
+            }
+
+            botao.disabled = true;
+            aviso.textContent = "enviando seu enfeite...";
+
+            const { error } = await supabase
+                .from("enfeites")
+                .insert([
+                    {
+                        arvore_id: arvoreId,
+                        mensagem: texto,
+                        remetente: nome || null
+                    }
+                ]);
+
+            if (error) {
+                console.error(error);
+                aviso.textContent = "não foi possível enviar. tente novamente!";
+                botao.disabled = false;
+                return;
+            }
+
+            aviso.textContent = "seu enfeite foi enviado com carinho! ❤️";
+            mensagem.value = "";
+            remetente.value = "";
+            botao.disabled = false;
+        });
+    </script>
+
+</body>
+
+</html>
