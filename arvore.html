@@ -29,8 +29,22 @@
         }
 
         .enfeite-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border: none;
+            background: transparent;
             font-size: 30px;
             line-height: 1;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .enfeite-visual:active {
+            transform: scale(1.2);
         }
 
         .arvore-base {
@@ -47,15 +61,25 @@
         }
 
         .navegacao-arvores button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
             width: 45px;
             height: 45px;
+            padding: 0;
             border-radius: 5px;
             background: #F02D46;
             color: #FFF0D5;
             border: none;
             font-family: Georgia, serif;
             font-size: 28px;
+            line-height: 1;
             cursor: pointer;
+        }
+
+        .navegacao-arvores button span {
+            display: block;
+            transform: translateY(-2px);
         }
 
         .navegacao-arvores button:disabled {
@@ -85,6 +109,102 @@
             margin: 0;
             line-height: 1.4;
         }
+
+        /* Janelinha da mensagem */
+
+        .modal-fundo {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 22px;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-fundo[hidden] {
+            display: none;
+        }
+
+        .modal-mensagem {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            box-sizing: border-box;
+            padding: 32px 24px;
+            border-radius: 16px;
+            background: #246B46;
+            color: #FFF0D5;
+            border: 2px solid #D5A326;
+            text-align: center;
+            font-family: Georgia, serif;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-fechar {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #FFF0D5;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .modal-enfeite {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .modal-titulo {
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.4;
+            margin: 0 0 22px;
+        }
+
+        .modal-abertura {
+            color: #FFF0D5;
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .modal-data {
+            color: #269B68;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 0 0 18px;
+        }
+
+        .modal-revelacao {
+            color: #FFF0D5;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .modal-remetente {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .modal-texto {
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 15px 0 0;
+        }
+
+        .modal-aviso {
+            font-size: 14px;
+            margin-top: 15px;
+        }
     </style>
 </head>
 
@@ -111,13 +231,13 @@
         <div class="navegacao-arvores" id="navegacao" hidden>
 
             <button type="button" id="anterior" aria-label="Árvore anterior">
-                ‹
+                <span>‹</span>
             </button>
 
             <span id="numeroArvore">1 / 1</span>
 
             <button type="button" id="proxima" aria-label="Próxima árvore">
-                ›
+                <span>›</span>
             </button>
 
         </div>
@@ -142,6 +262,52 @@
 
     </footer>
 
+    <!-- Janelinha que aparece ao clicar em um enfeite -->
+
+    <div class="modal-fundo" id="modalFundo" hidden>
+
+        <div
+            class="modal-mensagem"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitulo"
+        >
+
+            <button
+                type="button"
+                class="modal-fechar"
+                id="fecharModal"
+                aria-label="Fechar"
+            >
+                ×
+            </button>
+
+            <div class="modal-enfeite" id="modalEnfeite">🎀</div>
+
+            <h2 class="modal-titulo" id="modalTitulo">
+                uma mensagem está esperando por você...
+            </h2>
+
+            <div id="conteudoModal">
+
+                <p class="modal-abertura">
+                    ela poderá ser aberta
+                </p>
+
+                <p class="modal-data">
+                    25 de dezembro
+                </p>
+
+                <p class="modal-revelacao">
+                    À meia-noite, a mensagem será revelada.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
     <script type="module">
         import { supabase } from "./supabase.js";
 
@@ -163,8 +329,18 @@
         const proxima = document.querySelector("#proxima");
         const numeroArvore = document.querySelector("#numeroArvore");
 
+        const modalFundo = document.querySelector("#modalFundo");
+        const fecharModal = document.querySelector("#fecharModal");
+        const modalEnfeite = document.querySelector("#modalEnfeite");
+        const modalTitulo = document.querySelector("#modalTitulo");
+        const conteudoModal = document.querySelector("#conteudoModal");
+
         const parametros = new URLSearchParams(window.location.search);
         const arvoreId = parametros.get("id");
+
+        const dataLiberacao = new Date(
+            "2026-12-25T00:00:00-03:00"
+        );
 
         const modelos = {
             bolinha: "🔴",
@@ -187,10 +363,19 @@
             elemento.replaceChildren();
 
             itens.forEach((item) => {
-                const desenho = document.createElement("span");
+                const desenho = document.createElement("button");
 
+                desenho.type = "button";
                 desenho.className = "enfeite-visual";
                 desenho.textContent = modelos[item.modelo] || "🎀";
+                desenho.setAttribute(
+                    "aria-label",
+                    "Abrir mensagem deste enfeite"
+                );
+
+                desenho.addEventListener("click", () => {
+                    abrirMensagem(item);
+                });
 
                 elemento.appendChild(desenho);
             });
@@ -200,10 +385,6 @@
 
             const inicio = paginaAtual * 9;
             const itens = enfeites.slice(inicio, inicio + 9);
-
-            // Organização de cima para baixo:
-            // 1, 2, 3 e 3 enfeites.
-            // Os enfeites são preenchidos de baixo para cima.
 
             desenharLinha(linhaTopo, itens.slice(8, 9));
             desenharLinha(linhaTerceira, itens.slice(6, 8));
@@ -223,10 +404,103 @@
 
             navegacao.hidden = totalPaginas <= 1;
 
-            contador.textContent = enfeites.length === 1
-                ? "1 enfeite recebido"
-                : enfeites.length + " enfeites recebidos";
+            if (enfeites.length === 0) {
+                contador.textContent =
+                    "sua árvore está pronta para receber enfeites!";
+            } else if (enfeites.length === 1) {
+                contador.textContent = "1 enfeite recebido";
+            } else {
+                contador.textContent =
+                    enfeites.length + " enfeites recebidos";
+            }
         }
+
+        function mostrarMensagemBloqueada() {
+
+            modalTitulo.textContent =
+                "uma mensagem está esperando por você...";
+
+            conteudoModal.replaceChildren();
+
+            const abertura = document.createElement("p");
+            abertura.className = "modal-abertura";
+            abertura.textContent = "ela poderá ser aberta";
+
+            const data = document.createElement("p");
+            data.className = "modal-data";
+            data.textContent = "25 de dezembro";
+
+            const revelacao = document.createElement("p");
+            revelacao.className = "modal-revelacao";
+            revelacao.textContent =
+                "À meia-noite, a mensagem será revelada.";
+
+            conteudoModal.append(
+                abertura,
+                data,
+                revelacao
+            );
+        }
+
+        async function abrirMensagem(item) {
+
+            modalEnfeite.textContent = modelos[item.modelo] || "🎀";
+            modalFundo.hidden = false;
+
+            // Antes do Natal, não buscamos o conteúdo da mensagem.
+            if (Date.now() < dataLiberacao.getTime()) {
+                mostrarMensagemBloqueada();
+                return;
+            }
+
+            modalTitulo.textContent = "um carinho para você";
+            conteudoModal.textContent = "carregando mensagem...";
+
+            const { data, error } = await supabase
+                .from("enfeites")
+                .select("mensagem, remetente")
+                .eq("id", item.id)
+                .single();
+
+            if (error || !data) {
+                conteudoModal.textContent =
+                    "não foi possível carregar esta mensagem. tente novamente!";
+                return;
+            }
+
+            conteudoModal.replaceChildren();
+
+            if (data.remetente) {
+                const remetente = document.createElement("p");
+                remetente.className = "modal-remetente";
+                remetente.textContent = "com carinho, " + data.remetente;
+                conteudoModal.appendChild(remetente);
+            }
+
+            const texto = document.createElement("p");
+            texto.className = "modal-texto";
+            texto.textContent = data.mensagem;
+
+            conteudoModal.appendChild(texto);
+        }
+
+        function fecharJanela() {
+            modalFundo.hidden = true;
+        }
+
+        fecharModal.addEventListener("click", fecharJanela);
+
+        modalFundo.addEventListener("click", (evento) => {
+            if (evento.target === modalFundo) {
+                fecharJanela();
+            }
+        });
+
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape") {
+                fecharJanela();
+            }
+        });
 
         async function carregarArvore() {
 
