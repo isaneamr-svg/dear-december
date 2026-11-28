@@ -39,10 +39,17 @@
 
         </div>
 
+        <button class="botao-continuar" id="continuar" type="button" hidden>
+            continuar
+        </button>
+
     </main>
 
     <script>
         const cores = document.querySelectorAll(".cor-opcao");
+        const botaoContinuar = document.querySelector("#continuar");
+
+        let corSelecionada = "";
 
         cores.forEach((cor) => {
             cor.addEventListener("click", () => {
@@ -55,7 +62,17 @@
                 cor.classList.add("selecionada");
                 cor.setAttribute("aria-pressed", "true");
 
+                corSelecionada = cor.textContent.trim();
+
+                localStorage.setItem("dearDecemberCor", corSelecionada);
+
+                botaoContinuar.hidden = false;
+
             });
+        });
+
+        botaoContinuar.addEventListener("click", () => {
+            window.location.href = "nome.html";
         });
     </script>
 
