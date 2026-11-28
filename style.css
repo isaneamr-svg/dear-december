@@ -1,8 +1,6 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
-
 :root {
-    --vermelho: #D21F35;
+    --vermelho: #F02D46;
     --verde: #246B46;
     --dourado: #D5A326;
     --offwhite: #FFF0D5;
@@ -21,48 +19,42 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-
+    background-color: var(--verde);
+    background-image: none;
     color: var(--offwhite);
     font-family: Georgia, serif;
     text-align: center;
-
-    background-color: #246B46;
-    background-image: none;
 }
 
 .conteudo {
     width: 100%;
-    max-width: 600px;
-    padding: 35px 20px 20px;
+    padding: 45px 20px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
 }
 
 h1 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(32px, 9vw, 48px);
-    font-weight: 700;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: bold;
 }
 
 p {
-    font-size: 17px;
     line-height: 1.5;
 }
 
 .arvore {
     font-size: 110px;
-    margin-top: 20px;
+    margin-top: 35px;
 }
 
 footer {
     width: 100%;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    padding: 20px 20px 35px;
+    gap: 12px;
 }
 
 button {
@@ -70,9 +62,9 @@ button {
     color: var(--offwhite);
     border: none;
     border-radius: 10px;
-    padding: 14px 25px;
+    padding: 14px 24px;
     font-family: Georgia, serif;
-    font-size: 17px;
+    font-size: 16px;
     cursor: pointer;
 }
 
@@ -81,83 +73,17 @@ button:disabled {
     cursor: not-allowed;
 }
 
-button:active {
-    transform: scale(0.98);
-}
-
-.seletor-cores {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 20px;
-}
-
-.cor-opcao {
-    width: 75px;
-    height: 75px;
-    padding: 8px;
-    font-size: 38px;
-    background: transparent;
-    border: 2px solid transparent;
-    border-radius: 14px;
-}
-
-.cor-opcao.selecionada {
-    border-color: var(--dourado);
-    background: rgba(255, 240, 213, 0.12);
-}
-
-.botao-continuar {
-    width: 100%;
-    max-width: 300px;
-}
-
-.pagina-nome .conteudo {
-    flex: 1;
-    justify-content: center;
-}
-
-.texto-pertence {
-    font-size: 20px;
-}
-
-.arvore-escolhida {
-    font-size: 115px;
-    margin: 15px 0;
-}
-
-.rodape-nome {
-    padding-bottom: 40px;
-}
-
-.campo-nome,
-.campo-mensagem {
-    width: 100%;
-    max-width: 340px;
-    padding: 13px;
-    border: 1px solid var(--offwhite);
-    border-radius: 9px;
-    background: var(--offwhite);
-    color: #246B46;
+input,
+textarea {
+    background-color: var(--offwhite);
+    color: #333;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
     font-family: Georgia, serif;
     font-size: 16px;
 }
 
-.campo-mensagem {
-    resize: vertical;
-}
-
 [hidden] {
     display: none !important;
-}
-
-@media (max-width: 380px) {
-    .conteudo {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-
-    .seletor-cores {
-        gap: 12px;
-    }
 }
