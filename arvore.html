@@ -110,8 +110,6 @@
             line-height: 1.4;
         }
 
-        /* Janelinha da mensagem */
-
         .modal-fundo {
             position: fixed;
             inset: 0;
@@ -200,11 +198,6 @@
             overflow-wrap: anywhere;
             margin: 15px 0 0;
         }
-
-        .modal-aviso {
-            font-size: 14px;
-            margin-top: 15px;
-        }
     </style>
 </head>
 
@@ -217,11 +210,8 @@
         <div class="pagina-enfeites">
 
             <div class="linha-enfeites" id="linhaTopo"></div>
-
             <div class="linha-enfeites" id="linhaTerceira"></div>
-
             <div class="linha-enfeites" id="linhaSegunda"></div>
-
             <div class="linha-enfeites" id="linhaBase"></div>
 
             <div class="arvore-base" id="arvore">🎄</div>
@@ -256,13 +246,15 @@
             deixar um enfeite
         </button>
 
-        <button type="button" id="botaoCompartilhar">
+        <button type="button" id="botaoCompartilhar" hidden>
             compartilhe sua árvore para obter enfeites
         </button>
 
-    </footer>
+        <button type="button" id="botaoCriarArvore" hidden>
+            crie sua própria árvore
+        </button>
 
-    <!-- Janelinha que aparece ao clicar em um enfeite -->
+    </footer>
 
     <div class="modal-fundo" id="modalFundo" hidden>
 
@@ -288,21 +280,7 @@
                 uma mensagem está esperando por você...
             </h2>
 
-            <div id="conteudoModal">
-
-                <p class="modal-abertura">
-                    ela poderá ser aberta
-                </p>
-
-                <p class="modal-data">
-                    25 de dezembro
-                </p>
-
-                <p class="modal-revelacao">
-                    À meia-noite, a mensagem será revelada.
-                </p>
-
-            </div>
+            <div id="conteudoModal"></div>
 
         </div>
 
@@ -318,6 +296,7 @@
 
         const botaoEnfeite = document.querySelector("#botaoEnfeite");
         const botaoCompartilhar = document.querySelector("#botaoCompartilhar");
+        const botaoCriarArvore = document.querySelector("#botaoCriarArvore");
 
         const linhaTopo = document.querySelector("#linhaTopo");
         const linhaTerceira = document.querySelector("#linhaTerceira");
@@ -382,7 +361,6 @@
         }
 
         function mostrarPagina() {
-
             const inicio = paginaAtual * 9;
             const itens = enfeites.slice(inicio, inicio + 9);
 
@@ -416,7 +394,6 @@
         }
 
         function mostrarMensagemBloqueada() {
-
             modalTitulo.textContent =
                 "uma mensagem está esperando por você...";
 
@@ -435,19 +412,13 @@
             revelacao.textContent =
                 "À meia-noite, a mensagem será revelada.";
 
-            conteudoModal.append(
-                abertura,
-                data,
-                revelacao
-            );
+            conteudoModal.append(abertura, data, revelacao);
         }
 
         async function abrirMensagem(item) {
-
             modalEnfeite.textContent = modelos[item.modelo] || "🎀";
             modalFundo.hidden = false;
 
-            // Antes do Natal, não buscamos o conteúdo da mensagem.
             if (Date.now() < dataLiberacao.getTime()) {
                 mostrarMensagemBloqueada();
                 return;
@@ -507,7 +478,6 @@
             if (!arvoreId) {
                 titulo.textContent = "árvore não encontrada";
                 arvore.hidden = true;
-                botaoCompartilhar.hidden = true;
                 botaoEnfeite.hidden = true;
                 aviso.textContent =
                     "não encontramos o identificador desta árvore.";
@@ -523,7 +493,6 @@
             if (erroArvore || !dadosArvore) {
                 titulo.textContent = "árvore não encontrada";
                 arvore.hidden = true;
-                botaoCompartilhar.hidden = true;
                 botaoEnfeite.hidden = true;
                 aviso.textContent =
                     "não foi possível carregar esta árvore.";
@@ -534,6 +503,16 @@
             arvore.textContent = dadosArvore.cor;
 
             linkArvore = window.location.href;
+
+            // Verifica se a árvore aberta pertence a este navegador.
+            const arvoreSalva = localStorage.getItem(
+                "dearDecemberArvoreId"
+            );
+
+            const souDona = arvoreSalva === arvoreId;
+
+            botaoCompartilhar.hidden = !souDona;
+            botaoCriarArvore.hidden = souDona;
 
             const { data, error } = await supabase.rpc(
                 "obter_enfeites_visuais",
@@ -580,8 +559,11 @@
             }
         });
 
-        botaoCompartilhar.addEventListener("click", async () => {
+        botaoCriarArvore.addEventListener("click", () => {
+            window.location.href = "./criar.html";
+        });
 
+        botaoCompartilhar.addEventListener("click", async () => {
             try {
                 if (navigator.share) {
                     await navigator.share({
