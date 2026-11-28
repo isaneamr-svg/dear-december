@@ -97,13 +97,14 @@ button {
 
 .seletor-cores {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(4, 60px);
+    gap: 30px 34px;
 
+    justify-content: center;
     margin-top: 45px;
-    max-width: 300px;
-    width: 100%;
 }
+
+/* Opções de cores */
 
 .cor-opcao {
     background: transparent;
