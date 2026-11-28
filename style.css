@@ -137,3 +137,38 @@ button {
     border: 2px solid var(--dourado);
     transform: scale(1.1);
 }
+
+/* Botão continuar */
+
+.botao-continuar {
+    margin-top: 55px;
+    min-width: 190px;
+}
+
+.botao-continuar[hidden] {
+    display: none;
+}
+
+/* Campo para nome da árvore */
+
+.campo-nome {
+    width: 100%;
+    max-width: 320px;
+
+    margin-top: 35px;
+    padding: 15px;
+
+    border: 1px solid var(--dourado);
+    border-radius: 12px;
+
+    background-color: transparent;
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    text-align: center;
+}
+
+.campo-nome:focus {
+    outline: 2px solid var(--dourado);
+}
