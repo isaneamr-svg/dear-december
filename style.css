@@ -18,7 +18,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     background-color: var(--verde);
     background-image: none;
     color: var(--offwhite);
@@ -28,33 +28,41 @@ body {
 
 .conteudo {
     width: 100%;
-    padding: 45px 20px 20px;
+    padding: 22px 20px 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
+    text-align: center;
 }
 
 h1 {
     font-family: "Playfair Display", Georgia, serif;
     font-weight: bold;
+    text-align: center;
 }
 
 p {
     line-height: 1.5;
+    text-align: center;
 }
 
 .arvore {
     font-size: 110px;
-    margin-top: 35px;
+    margin: 25px auto 0;
+    text-align: center;
 }
 
 footer {
     width: 100%;
     padding: 20px;
+    margin-top: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 12px;
+    text-align: center;
 }
 
 button {
@@ -82,6 +90,48 @@ textarea {
     padding: 12px;
     font-family: Georgia, serif;
     font-size: 16px;
+}
+
+.seletor-cores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 300px;
+    margin: 25px auto;
+}
+
+.cor-opcao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    padding: 0;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    font-size: 34px;
+}
+
+.cor-opcao.selecionada {
+    border-color: var(--offwhite);
+    background-color: rgba(255, 240, 213, 0.12);
+}
+
+.pagina-nome .conteudo {
+    padding-top: 22px;
+}
+
+.pagina-nome .texto-pertence {
+    margin-top: 0;
+    text-align: center;
+}
+
+.pagina-nome .rodape-nome {
+    margin-top: 25px;
 }
 
 [hidden] {
