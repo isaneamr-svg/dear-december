@@ -2,12 +2,10 @@
 /* DEAR DECEMBER — Identidade visual */
 
 :root {
-    --vermelho: #B51F36;
-    --verde: #176B42;
+    --vermelho: #F02D46;
+    --verde: #246B46;
     --dourado: #D5A326;
-    --baunilha: #FFF0D5;
-    --pessego: #E5BFA0;
-    --marrom: #693D2C;
+    --offwhite: #FFF0D5;
 }
 
 * {
@@ -25,8 +23,8 @@ body {
     display: flex;
     flex-direction: column;
 
-    background-color: var(--baunilha);
-    color: var(--marrom);
+    background-color: var(--verde);
+    color: var(--offwhite);
     font-family: Georgia, serif;
     text-align: center;
 
@@ -41,21 +39,21 @@ body {
     align-items: center;
 }
 
-/* Título */
+/* Títulos */
 
 h1 {
     font-size: 48px;
     font-weight: normal;
     letter-spacing: 2px;
-    color: var(--vermelho);
+    color: var(--offwhite);
     margin-bottom: 18px;
 }
 
-/* Texto */
+/* Textos */
 
 p {
     font-size: 16px;
-    color: var(--verde);
+    color: var(--offwhite);
 }
 
 /* Árvore da página inicial */
@@ -75,11 +73,11 @@ footer {
     padding-bottom: calc(15px + env(safe-area-inset-bottom));
 }
 
-/* Botões gerais */
+/* Botões */
 
 button {
     background-color: var(--vermelho);
-    color: var(--baunilha);
+    color: var(--offwhite);
     border: 2px solid var(--vermelho);
 
     padding: 16px 34px;
@@ -161,11 +159,16 @@ button {
     border-radius: 12px;
 
     background-color: transparent;
-    color: var(--marrom);
+    color: var(--offwhite);
 
     font-family: Georgia, serif;
     font-size: 16px;
     text-align: center;
+}
+
+.campo-nome::placeholder {
+    color: var(--offwhite);
+    opacity: 1;
 }
 
 .campo-nome:focus {
@@ -218,4 +221,46 @@ button {
 
 .rodape-nome #aviso {
     font-size: 14px;
+}
+
+/* Página da árvore */
+
+.pagina-arvore {
+    padding-top: 45px;
+}
+
+.pagina-arvore .conteudo {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+}
+
+.pagina-arvore h1 {
+    font-size: 36px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.pagina-arvore .arvore-escolhida {
+    flex: 1;
+    min-height: 180px;
+    font-size: clamp(180px, 40vh, 350px);
+}
+
+.contador-enfeites {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.rodape-arvore {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-bottom: calc(15px + env(safe-area-inset-bottom));
+}
+
+.rodape-arvore button {
+    width: 100%;
+    max-width: 340px;
+    line-height: 1.4;
 }
