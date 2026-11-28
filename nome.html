@@ -82,7 +82,7 @@
 
             if (error) {
                 console.error(error);
-                aviso.textContent = "não foi possível criar sua árvore. tente novamente!";
+                aviso.textContent = "erro: " + error.message;
                 botao.disabled = false;
                 return;
             }
