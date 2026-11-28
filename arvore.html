@@ -186,9 +186,9 @@
         }
 
         .modal-remetente {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: bold;
-            margin: 10px 0;
+            margin: 10px 0 18px;
         }
 
         .modal-texto {
@@ -202,7 +202,7 @@
         .aviso-teste {
             color: #D5A326;
             font-size: 13px;
-            margin-top: 5px;
+            margin-top: 15px;
         }
     </style>
 </head>
@@ -323,7 +323,6 @@
         const parametros = new URLSearchParams(window.location.search);
         const arvoreId = parametros.get("id");
 
-        // O modo de teste só é ativado quando existe teste=mensagem na URL.
         const modoTeste = parametros.get("teste") === "mensagem";
 
         const dataLiberacao = new Date(
@@ -373,8 +372,6 @@
             const inicio = paginaAtual * 9;
             const itens = enfeites.slice(inicio, inicio + 9);
 
-            // Se a árvore estiver vazia, cria um enfeite fictício
-            // apenas para permitir visualizar a mensagem de teste.
             if (modoTeste && enfeites.length === 0 && paginaAtual === 0) {
                 itens.push({
                     id: "previa",
@@ -415,6 +412,7 @@
         }
 
         function mostrarMensagemBloqueada() {
+            modalTitulo.hidden = false;
             modalTitulo.textContent =
                 "uma mensagem está esperando por você...";
 
@@ -437,13 +435,12 @@
         }
 
         function mostrarMensagemDeTeste() {
-            modalTitulo.textContent = "um carinho para você";
-
+            modalTitulo.hidden = true;
             conteudoModal.replaceChildren();
 
             const remetente = document.createElement("p");
             remetente.className = "modal-remetente";
-            remetente.textContent = "com carinho, alguém especial";
+            remetente.textContent = "alguém especial";
 
             const texto = document.createElement("p");
             texto.className = "modal-texto";
@@ -461,8 +458,6 @@
             modalEnfeite.textContent = modelos[item.modelo] || "🎀";
             modalFundo.hidden = false;
 
-            // A prévia mostra um exemplo fictício, sem consultar ou
-            // alterar as mensagens verdadeiras do Supabase.
             if (modoTeste) {
                 mostrarMensagemDeTeste();
                 return;
@@ -473,7 +468,7 @@
                 return;
             }
 
-            modalTitulo.textContent = "um carinho para você";
+            modalTitulo.hidden = true;
             conteudoModal.textContent = "carregando mensagem...";
 
             const { data, error } = await supabase
@@ -493,7 +488,7 @@
             if (data.remetente) {
                 const remetente = document.createElement("p");
                 remetente.className = "modal-remetente";
-                remetente.textContent = "com carinho, " + data.remetente;
+                remetente.textContent = data.remetente;
                 conteudoModal.appendChild(remetente);
             }
 
