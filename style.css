@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
 
 :root {
- --vermelho: #D21F35;
+    --vermelho: #D21F35;
     --verde: #246B46;
     --dourado: #D5A326;
     --offwhite: #FFF0D5;
@@ -16,7 +16,6 @@
 
 body {
     position: relative;
-    isolation: isolate;
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
@@ -28,60 +27,30 @@ body {
     padding: 65px 20px 30px;
 }
 
-/* Moldura dourada */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 12px;
-    border: 1px solid rgba(213, 163, 38, 0.75);
-    pointer-events: none;
-    z-index: 5;
-}
-
-/* Detalhes ornamentais nos quatro cantos */
+/* Arabescos dourados nos cantos superiores */
+body::before,
 body::after {
-    content: "";
     position: fixed;
-    inset: 12px;
+    top: 12px;
+    color: var(--dourado);
+    font-family: Georgia, serif;
+    font-size: 55px;
+    line-height: 1;
     pointer-events: none;
     z-index: 5;
-
-    background-image:
-        linear-gradient(var(--dourado), var(--dourado)),
-        linear-gradient(var(--dourado), var(--dourado)),
-        linear-gradient(var(--dourado), var(--dourado)),
-        linear-gradient(var(--dourado), var(--dourado)),
-        radial-gradient(circle, var(--dourado) 0 2px, transparent 2.5px),
-        radial-gradient(circle, var(--dourado) 0 2px, transparent 2.5px),
-        radial-gradient(circle, var(--dourado) 0 2px, transparent 2.5px),
-        radial-gradient(circle, var(--dourado) 0 2px, transparent 2.5px);
-
-    background-size:
-        24px 1px,
-        1px 24px,
-        24px 1px,
-        1px 24px,
-        7px 7px,
-        7px 7px,
-        7px 7px,
-        7px 7px;
-
-    background-position:
-        top left,
-        top left,
-        bottom right,
-        bottom right,
-        top left,
-        top right,
-        bottom left,
-        bottom right;
-
-    background-repeat: no-repeat;
+    opacity: 0.9;
 }
 
-body > * {
-    position: relative;
-    z-index: 1;
+body::before {
+    content: "❧";
+    left: 12px;
+    transform: rotate(0deg);
+}
+
+body::after {
+    content: "❧";
+    right: 12px;
+    transform: scaleX(-1);
 }
 
 .conteudo {
