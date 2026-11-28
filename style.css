@@ -1,6 +1,4 @@
 
-/* DEAR DECEMBER — Identidade visual */
-
 :root {
     --vermelho: #F02D46;
     --verde: #246B46;
@@ -14,32 +12,23 @@
     box-sizing: border-box;
 }
 
-/* Configurações gerais */
-
 body {
     min-height: 100vh;
     min-height: 100svh;
-
     display: flex;
     flex-direction: column;
-
     background-color: var(--verde);
     color: var(--offwhite);
     font-family: Georgia, serif;
     text-align: center;
-
     padding: 65px 20px 30px;
 }
-
-/* Conteúdo */
 
 .conteudo {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
-
-/* Títulos */
 
 h1 {
     font-size: 48px;
@@ -49,21 +38,15 @@ h1 {
     margin-bottom: 18px;
 }
 
-/* Textos */
-
 p {
     font-size: 16px;
     color: var(--offwhite);
 }
 
-/* Árvore da página inicial */
-
 .arvore {
     font-size: 190px;
     margin: 35px auto;
 }
-
-/* Rodapé geral */
 
 footer {
     margin-top: auto;
@@ -73,70 +56,49 @@ footer {
     padding-bottom: calc(15px + env(safe-area-inset-bottom));
 }
 
-/* Botões */
-
 button {
     background-color: var(--vermelho);
     color: var(--offwhite);
     border: 2px solid var(--vermelho);
-
     padding: 16px 34px;
     border-radius: 30px;
-
     font-family: Georgia, serif;
     font-size: 17px;
     cursor: pointer;
-
     appearance: none;
     -webkit-appearance: none;
 }
 
-/* Grade das nove opções */
-
 .seletor-cores {
     display: grid;
     grid-template-columns: repeat(3, 60px);
-
     justify-content: center;
     justify-items: center;
     align-items: center;
-
     width: 100%;
-
     column-gap: 55px;
     row-gap: 75px;
-
     margin-top: 65px;
 }
-
-/* Opções de cores */
 
 .cor-opcao {
     background: transparent;
     border: 2px solid transparent;
     border-radius: 50%;
-
     width: 60px;
     height: 60px;
-
     padding: 0;
     font-size: 34px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
-
-/* Cor selecionada */
 
 .cor-opcao.selecionada {
     border: 2px solid var(--dourado);
     transform: scale(1.1);
 }
-
-/* Botão continuar */
 
 .botao-continuar {
     min-width: 190px;
@@ -146,20 +108,14 @@ button {
     display: none;
 }
 
-/* Campo para nome */
-
 .campo-nome {
     width: 100%;
     max-width: 320px;
-
     padding: 15px;
-
     border: 1px solid var(--dourado);
     border-radius: 12px;
-
     background-color: transparent;
     color: var(--offwhite);
-
     font-family: Georgia, serif;
     font-size: 16px;
     text-align: center;
@@ -173,8 +129,6 @@ button {
 .campo-nome:focus {
     outline: 2px solid var(--dourado);
 }
-
-/* Página de identificação da árvore */
 
 .pagina-nome {
     padding-top: 45px;
@@ -192,28 +146,21 @@ button {
     margin-top: 5px;
 }
 
-/* Árvore centralizada */
-
 .pagina-nome .arvore-escolhida {
     flex: 1;
     min-height: 0;
     width: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: clamp(180px, 40vh, 350px);
 }
-
-/* Rodapé da página do nome */
 
 .rodape-nome {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-
     width: 100%;
     margin-top: auto;
     padding-bottom: calc(15px + env(safe-area-inset-bottom));
@@ -231,8 +178,6 @@ button {
 .rodape-nome #aviso {
     font-size: 14px;
 }
-
-/* Página da árvore */
 
 .pagina-arvore {
     padding-top: 45px;
@@ -261,21 +206,23 @@ button {
     margin-bottom: 20px;
 }
 
-/* Botões da página da árvore */
+/* Botões da árvore: sempre um abaixo do outro */
 
-.rodape-arvore {
-    display: flex;
-    flex-direction: column;
+footer.rodape-arvore {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     align-items: center;
-    justify-content: center;
     gap: 15px;
-
+    width: 100%;
     margin-top: auto;
     padding-bottom: calc(15px + env(safe-area-inset-bottom));
 }
 
-.rodape-arvore button {
+footer.rodape-arvore button {
+    display: block;
     width: 100%;
     max-width: 340px;
+    margin: 0;
     line-height: 1.4;
 }
