@@ -38,6 +38,11 @@ h1 {
     margin-bottom: 18px;
 }
 
+/* Título da capa */
+body:not(.pagina-criar):not(.pagina-nome):not(.pagina-arvore) h1 {
+    font-weight: bold;
+}
+
 p {
     font-size: 16px;
     color: var(--offwhite);
@@ -191,6 +196,7 @@ button {
 
 .pagina-arvore h1 {
     font-size: 36px;
+    font-weight: bold;
     margin-top: 10px;
     margin-bottom: 0;
 }
