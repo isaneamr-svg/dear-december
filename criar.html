@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="pagina-criar">
 
     <main class="conteudo">
 
@@ -39,17 +39,20 @@
 
         </div>
 
-        <button class="botao-continuar" id="continuar" type="button" hidden>
+    </main>
+
+    <footer id="rodapeCriar" hidden>
+
+        <button class="botao-continuar" id="continuar" type="button">
             continuar
         </button>
 
-    </main>
+    </footer>
 
     <script>
         const cores = document.querySelectorAll(".cor-opcao");
         const botaoContinuar = document.querySelector("#continuar");
-
-        let corSelecionada = "";
+        const rodape = document.querySelector("#rodapeCriar");
 
         cores.forEach((cor) => {
             cor.addEventListener("click", () => {
@@ -62,11 +65,12 @@
                 cor.classList.add("selecionada");
                 cor.setAttribute("aria-pressed", "true");
 
-                corSelecionada = cor.textContent.trim();
+                localStorage.setItem(
+                    "dearDecemberCor",
+                    cor.textContent.trim()
+                );
 
-                localStorage.setItem("dearDecemberCor", corSelecionada);
-
-                botaoContinuar.hidden = false;
+                rodape.hidden = false;
 
             });
         });
