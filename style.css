@@ -16,6 +16,7 @@
 
 body {
     position: relative;
+    isolation: isolate;
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
@@ -25,32 +26,56 @@ body {
     font-family: Georgia, serif;
     text-align: center;
     padding: 65px 20px 30px;
+    overflow-x: hidden;
 }
 
-/* Arabescos dourados nos cantos superiores */
-body::before,
+/* Decoração natalina do fundo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.8;
+
+    background-image:
+        radial-gradient(circle, #FFF0D5 1.5px, transparent 2px),
+        radial-gradient(circle, #D5A326 2px, transparent 2.5px),
+        radial-gradient(circle, #D21F35 2px, transparent 2.5px),
+        radial-gradient(circle, #FFF0D5 1px, transparent 1.5px),
+        radial-gradient(circle, #D5A326 1px, transparent 1.5px);
+
+    background-size:
+        113px 137px,
+        167px 181px,
+        223px 197px,
+        79px 103px,
+        131px 109px;
+
+    background-position:
+        12px 25px,
+        55px 80px,
+        110px 35px,
+        30px 70px,
+        90px 120px;
+
+    background-repeat: repeat;
+}
+
+/* Pequenos flocos de neve */
 body::after {
+    content: "❄     ✦          ❄          ✧       ❄";
     position: fixed;
     top: 12px;
-    color: var(--dourado);
-    font-family: Georgia, serif;
-    font-size: 55px;
-    line-height: 1;
+    left: 0;
+    width: 100%;
+    z-index: -1;
     pointer-events: none;
-    z-index: 5;
-    opacity: 0.9;
-}
-
-body::before {
-    content: "❧";
-    left: 12px;
-    transform: rotate(0deg);
-}
-
-body::after {
-    content: "❧";
-    right: 12px;
-    transform: scaleX(-1);
+    color: var(--offwhite);
+    opacity: 0.35;
+    font-size: 17px;
+    letter-spacing: 12px;
+    white-space: nowrap;
 }
 
 .conteudo {
