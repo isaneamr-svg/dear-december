@@ -7,6 +7,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>sua árvore | dear december</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .pagina-nome {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .pagina-nome .conteudo {
+            flex: 1;
+            width: 100%;
+            padding: 28px 20px 10px;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            justify-items: center;
+            align-items: start;
+        }
+
+        .pagina-nome .texto-pertence {
+            width: 100%;
+            margin: 0;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .pagina-nome .arvore-escolhida {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
+            font-size: 110px;
+            text-align: center;
+        }
+
+        .pagina-nome .rodape-nome {
+            width: 100%;
+            margin-top: 0;
+            padding: 15px 20px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .pagina-nome .campo-nome {
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+        }
+
+        .pagina-nome #aviso {
+            width: 100%;
+            text-align: center;
+        }
+
+        .pagina-nome #botaoCriar {
+            min-width: 160px;
+        }
+    </style>
 </head>
 
 <body class="pagina-nome">
