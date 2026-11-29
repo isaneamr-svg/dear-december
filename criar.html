@@ -22,6 +22,7 @@
             width: 100%;
             padding: 28px 20px 10px;
             display: grid;
+            grid-template-columns: minmax(0, 1fr);
             grid-template-rows: auto auto 1fr;
             justify-items: center;
             align-items: start;
@@ -41,18 +42,19 @@
         }
 
         .pagina-criar .seletor-cores {
-            width: 100%;
-            max-width: 300px;
+            width: 239px;
+            max-width: calc(100vw - 40px);
             display: grid;
             grid-template-columns: repeat(3, 65px);
             justify-content: center;
             justify-items: center;
             align-items: center;
             align-self: center;
+            justify-self: center;
             gap: 22px;
-            margin: 0 auto;
+            margin: 0;
             position: relative;
-            left: 0;
+            left: 10px;
         }
 
         .pagina-criar .cor-opcao {
