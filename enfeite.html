@@ -24,8 +24,18 @@
             border: 2px solid #FFF0D5;
             border-radius: 12px;
             padding: 12px;
+            min-height: 66px;
             font-size: 30px;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .opcao-enfeite img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
         }
 
         .opcao-enfeite.selecionado {
@@ -85,7 +95,18 @@
 
         <div class="seletor-enfeites">
 
-            <button class="opcao-enfeite" data-modelo="bolinha" type="button">🔴</button>
+            <button
+                class="opcao-enfeite"
+                data-modelo="azevinho"
+                type="button"
+                aria-label="Azevinho"
+            >
+                <img
+                    src="./92ab92c7-8024-4ee2-9a1d-59f394e3a0f5.jpeg"
+                    alt="Azevinho"
+                >
+            </button>
+
             <button class="opcao-enfeite" data-modelo="estrela" type="button">⭐</button>
             <button class="opcao-enfeite" data-modelo="laço" type="button">🎀</button>
             <button class="opcao-enfeite" data-modelo="sino" type="button">🔔</button>
