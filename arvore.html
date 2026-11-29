@@ -43,6 +43,12 @@
             transition: transform 0.2s ease;
         }
 
+        .enfeite-visual img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
         .enfeite-visual:active {
             transform: scale(1.2);
         }
@@ -157,6 +163,15 @@
         .modal-enfeite {
             font-size: 35px;
             margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-enfeite img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
         }
 
         .modal-titulo {
@@ -329,8 +344,12 @@
             "2026-12-25T00:00:00-03:00"
         );
 
+        const arquivoAzevinho =
+            "./92ab92c7-8024-4ee2-9a1d-59f394e3a0f5.jpeg";
+
         const modelos = {
             bolinha: "🔴",
+            azevinho: "🍃",
             estrela: "⭐",
             "laço": "🎀",
             sino: "🔔",
@@ -346,6 +365,22 @@
         let enfeites = [];
         let paginaAtual = 0;
 
+        function mostrarDesenho(elemento, modelo) {
+            elemento.replaceChildren();
+
+            if (modelo === "azevinho") {
+                const imagem = document.createElement("img");
+
+                imagem.src = arquivoAzevinho;
+                imagem.alt = "Azevinho";
+
+                elemento.appendChild(imagem);
+                return;
+            }
+
+            elemento.textContent = modelos[modelo] || "🎀";
+        }
+
         function desenharLinha(elemento, itens) {
             elemento.replaceChildren();
 
@@ -354,7 +389,9 @@
 
                 desenho.type = "button";
                 desenho.className = "enfeite-visual";
-                desenho.textContent = modelos[item.modelo] || "🎀";
+
+                mostrarDesenho(desenho, item.modelo);
+
                 desenho.setAttribute(
                     "aria-label",
                     "Abrir mensagem deste enfeite"
@@ -455,7 +492,7 @@
         }
 
         async function abrirMensagem(item) {
-            modalEnfeite.textContent = modelos[item.modelo] || "🎀";
+            mostrarDesenho(modalEnfeite, item.modelo);
             modalFundo.hidden = false;
 
             if (modoTeste) {
