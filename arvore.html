@@ -347,6 +347,9 @@
         const arquivoAzevinho =
             "./154%20Sem%20Ti%CC%81tulo_20261129194335.png";
 
+        const arquivoEstrela =
+            "./155%20Sem%20Ti%CC%81tulo_20261130115550.png";
+
         const modelos = {
             bolinha: "🔴",
             azevinho: "🍃",
@@ -368,11 +371,16 @@
         function mostrarDesenho(elemento, modelo) {
             elemento.replaceChildren();
 
-            if (modelo === "azevinho") {
+            if (modelo === "azevinho" || modelo === "estrela") {
                 const imagem = document.createElement("img");
 
-                imagem.src = arquivoAzevinho;
-                imagem.alt = "Azevinho";
+                if (modelo === "azevinho") {
+                    imagem.src = arquivoAzevinho;
+                    imagem.alt = "Azevinho";
+                } else {
+                    imagem.src = arquivoEstrela;
+                    imagem.alt = "Estrela";
+                }
 
                 elemento.appendChild(imagem);
                 return;
