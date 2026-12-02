@@ -36,8 +36,8 @@
 
         .camada-enfeites-sobreposta {
             position: absolute;
-            top: 55px;
-            bottom: 65px;
+            top: 50px;
+            bottom: 60px;
             left: 0;
             width: 100%;
             display: flex;
@@ -55,9 +55,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 6px; /* Espaço lateral menor entre os enfeites */
             width: 100%;
-            min-height: 52px;
+            min-height: 44px; /* Altura menor para aproximar as fileiras */
             flex-direction: row-reverse;
         }
 
@@ -65,8 +65,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 48px;
-            height: 48px;
+            width: 54px; /* Botão maior */
+            height: 54px;
             padding: 0;
             border: none;
             background: transparent;
@@ -75,10 +75,10 @@
         }
 
         .enfeite-visual img {
-            width: 48px;
-            height: 48px;
+            width: 54px; /* Enfeites maiores */
+            height: 54px;
             object-fit: contain;
-            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.35));
+            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.4));
         }
 
         .enfeite-visual:active {
