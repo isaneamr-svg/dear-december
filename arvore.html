@@ -295,7 +295,7 @@
                 ×
             </button>
 
-            <div class="modal-enfeite" id="modalEnfeite">🎀</div>
+            <div class="modal-enfeite" id="modalEnfeite"></div>
 
             <h2 class="modal-titulo" id="modalTitulo">
                 uma mensagem está esperando por você...
@@ -344,24 +344,39 @@
             "2026-12-25T00:00:00-03:00"
         );
 
-        const arquivoAzevinho =
-            "./154%20Sem%20Ti%CC%81tulo_20261129194335.png";
+        const arquivosEnfeites = {
+            bolinha:
+                "./156%20Sem%20T%C3%ADtulo_20261201210235.jpeg",
 
-        const arquivoEstrela =
-            "./155%20Sem%20Ti%CC%81tulo_20261130115550.png";
+            azevinho:
+                "./156%20Sem%20T%C3%ADtulo_20261201211532.png",
 
-        const modelos = {
-            bolinha: "🔴",
-            azevinho: "🍃",
-            estrela: "⭐",
-            "laço": "🎀",
-            sino: "🔔",
-            floco: "❄️",
-            meia: "🧦",
-            doce: "🍬",
-            vela: "🕯️",
-            anjo: "🪽",
-            presente: "🎁"
+            estrela:
+                "./156%20Sem%20T%C3%ADtulo_20261201212755.png",
+
+            "laço":
+                "./69%20Sem%20T%C3%ADtulo_20261201230459.png",
+
+            sino:
+                "./68%20Sem%20T%C3%ADtulo_20261201225513.png",
+
+            floco:
+                "./69%20Sem%20T%C3%ADtulo_20261201225607.png",
+
+            meia:
+                "./69%20Sem%20T%C3%ADtulo_20261201232151.png",
+
+            doce:
+                "./69%20Sem%20T%C3%ADtulo_20261201231205.png",
+
+            vela:
+                "./68%20Sem%20T%C3%ADtulo_20261201214116.png",
+
+            anjo:
+                "./69%20Sem%20T%C3%ADtulo_20261201231806.png",
+
+            presente:
+                "./69%20Sem%20T%C3%ADtulo_20261201231806.png"
         };
 
         let linkArvore = window.location.href;
@@ -371,22 +386,19 @@
         function mostrarDesenho(elemento, modelo) {
             elemento.replaceChildren();
 
-            if (modelo === "azevinho" || modelo === "estrela") {
+            const arquivo = arquivosEnfeites[modelo];
+
+            if (arquivo) {
                 const imagem = document.createElement("img");
 
-                if (modelo === "azevinho") {
-                    imagem.src = arquivoAzevinho;
-                    imagem.alt = "Azevinho";
-                } else {
-                    imagem.src = arquivoEstrela;
-                    imagem.alt = "Estrela";
-                }
+                imagem.src = arquivo;
+                imagem.alt = "Enfeite de Natal";
 
                 elemento.appendChild(imagem);
                 return;
             }
 
-            elemento.textContent = modelos[modelo] || "🎀";
+            elemento.textContent = "🎄";
         }
 
         function desenharLinha(elemento, itens) {
