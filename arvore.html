@@ -12,7 +12,7 @@
             position: relative;
             width: 100%;
             max-width: 400px;
-            margin: 40px auto 15px auto; /* Aumentado o espaço superior para descer a árvore */
+            margin: 50px auto 15px auto;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -34,18 +34,16 @@
             object-fit: contain;
         }
 
-        /* Camada para alinhar os enfeites exatamente por cima da árvore */
         .camada-enfeites-sobreposta {
             position: absolute;
-            top: 10px;
+            top: 55px;
+            bottom: 65px;
             left: 0;
             width: 100%;
-            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            gap: 12px;
+            justify-content: space-between;
             pointer-events: none;
         }
 
@@ -57,17 +55,18 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
             width: 100%;
-            flex-direction: row-reverse; /* Faz os enfeites preencherem da direita para a esquerda */
+            min-height: 52px;
+            flex-direction: row-reverse;
         }
 
         .enfeite-visual {
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 52px;
-            height: 52px;
+            width: 48px;
+            height: 48px;
             padding: 0;
             border: none;
             background: transparent;
@@ -76,10 +75,10 @@
         }
 
         .enfeite-visual img {
-            width: 52px;
-            height: 52px;
+            width: 48px;
+            height: 48px;
             object-fit: contain;
-            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.3));
+            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.35));
         }
 
         .enfeite-visual:active {
@@ -261,7 +260,7 @@
             <!-- A árvore fica de fundo -->
             <div class="arvore-base" id="arvore"></div>
 
-            <!-- Camada de enfeites alinhada por cima da árvore -->
+            <!-- Camada de enfeites alinhada por cima da árvore (4, 3, 2, 1) -->
             <div class="camada-enfeites-sobreposta">
                 <div class="linha-enfeites" id="linhaTopo"></div>
                 <div class="linha-enfeites" id="linhaTerceira"></div>
@@ -436,8 +435,8 @@
         }
 
         function mostrarPagina() {
-            const inicio = paginaAtual * 9;
-            const itens = enfeites.slice(inicio, inicio + 9);
+            const inicio = paginaAtual * 10;
+            const itens = enfeites.slice(inicio, inicio + 10);
 
             if (modoTeste && enfeites.length === 0 && paginaAtual === 0) {
                 itens.push({
@@ -446,14 +445,15 @@
                 });
             }
 
-            desenharLinha(linhaTopo, itens.slice(8, 9));
-            desenharLinha(linhaTerceira, itens.slice(6, 8));
-            desenharLinha(linhaSegunda, itens.slice(3, 6));
-            desenharLinha(linhaBase, itens.slice(0, 3));
+            // Ordem de baixo para cima: Base (4), Segunda (3), Terceira (2), Topo (1)
+            desenharLinha(linhaBase, itens.slice(0, 4));
+            desenharLinha(linhaSegunda, itens.slice(4, 7));
+            desenharLinha(linhaTerceira, itens.slice(7, 9));
+            desenharLinha(linhaTopo, itens.slice(9, 10));
 
             const totalPaginas = Math.max(
                 1,
-                Math.ceil(enfeites.length / 9)
+                Math.ceil(enfeites.length / 10)
             );
 
             numeroArvore.textContent =
@@ -649,7 +649,7 @@
 
             paginaAtual = Math.max(
                 0,
-                Math.ceil(enfeites.length / 9) - 1
+                Math.ceil(enfeites.length / 10) - 1
             );
 
             if (modoTeste) {
@@ -668,7 +668,7 @@
         });
 
         proxima.addEventListener("click", () => {
-            if (paginaAtual < Math.ceil(enfeites.length / 9) - 1) {
+            if (paginaAtual < Math.ceil(enfeites.length / 10) - 1) {
                 paginaAtual++;
                 mostrarPagina();
             }
