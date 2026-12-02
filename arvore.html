@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -53,8 +54,19 @@
         }
 
         .arvore-base {
-            font-size: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
             margin-top: 5px;
+        }
+
+        .arvore-base img {
+            display: block;
+            width: 100%;
+            max-width: 260px;
+            max-height: 380px;
+            object-fit: contain;
         }
 
         .navegacao-arvores {
@@ -234,7 +246,7 @@
             <div class="linha-enfeites" id="linhaSegunda"></div>
             <div class="linha-enfeites" id="linhaBase"></div>
 
-            <div class="arvore-base" id="arvore">🎄</div>
+            <div class="arvore-base" id="arvore"></div>
 
         </div>
 
@@ -578,7 +590,14 @@
             }
 
             titulo.textContent = "árvore de " + dadosArvore.nome;
-            arvore.textContent = dadosArvore.cor;
+
+            arvore.replaceChildren();
+
+            const imagemArvore = document.createElement("img");
+            imagemArvore.src = "./" + dadosArvore.cor;
+            imagemArvore.alt = "Árvore de " + dadosArvore.nome;
+
+            arvore.appendChild(imagemArvore);
 
             linkArvore = window.location.href;
 
