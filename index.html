@@ -14,7 +14,7 @@
 
         .pagina-inicial .conteudo {
             flex: 1;
-            padding: 40px 20px 20px;
+            padding: 30px 20px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -27,11 +27,12 @@
 
         .pagina-inicial p {
             text-align: center;
-            margin-top: 6px;
+            margin-top: 4px;
         }
 
+        /* Árvore maior */
         .pagina-inicial .arvore {
-            margin: 10px auto;
+            margin: 5px auto;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -41,15 +42,15 @@
         .pagina-inicial .arvore img {
             display: block;
             width: 100%;
-            max-width: 320px;
-            max-height: 420px;
+            max-width: 370px; /* Árvore maior */
+            max-height: 480px; /* Altura maior para a árvore */
             object-fit: contain;
         }
 
-        /* Estilo elegante para o timer */
+        /* Timer mais abaixo e afastado */
         .contador-natal {
             text-align: center;
-            margin: 12px 0 20px 0;
+            margin: 20px 0 15px 0; /* Mais espaçamento acima e abaixo */
             font-family: Georgia, serif;
         }
 
@@ -75,8 +76,10 @@
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
         }
 
+        /* Botão sobe um pouco para equilibrar o espaço */
         .pagina-inicial footer {
-            margin-top: 0;
+            margin-top: auto;
+            padding-bottom: 25px;
         }
     </style>
 </head>
