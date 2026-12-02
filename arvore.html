@@ -11,8 +11,8 @@
         .pagina-enfeites {
             position: relative;
             width: 100%;
-            max-width: 400px;
-            margin: 50px auto 15px auto;
+            max-width: 450px; /* Aumentado para comportar a árvore maior */
+            margin: 30px auto 15px auto;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -29,15 +29,15 @@
         .arvore-base img {
             display: block;
             width: 100%;
-            max-width: 310px;
-            max-height: 450px;
+            max-width: 360px; /* Árvore maior (antes era 310px) */
+            max-height: 520px; /* Altura maior proporcional (antes era 450px) */
             object-fit: contain;
         }
 
         .camada-enfeites-sobreposta {
             position: absolute;
-            top: 50px;
-            bottom: 60px;
+            top: 45px; /* Ajustado proporcionalmente para a nova altura */
+            bottom: 55px; /* Ajustado proporcionalmente para a nova altura */
             left: 0;
             width: 100%;
             display: flex;
@@ -55,9 +55,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 6px; /* Espaço lateral menor entre os enfeites */
+            gap: 8px; /* Pequeno ajuste no espaçamento para os enfeites maiores */
             width: 100%;
-            min-height: 44px; /* Altura menor para aproximar as fileiras */
+            min-height: 54px; /* Altura proporcional para as fileiras */
             flex-direction: row-reverse;
         }
 
@@ -65,8 +65,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 54px; /* Botão maior */
-            height: 54px;
+            width: 64px; /* Botão maior proporcionalmente (antes era 54px) */
+            height: 64px;
             padding: 0;
             border: none;
             background: transparent;
@@ -75,8 +75,8 @@
         }
 
         .enfeite-visual img {
-            width: 54px; /* Enfeites maiores */
-            height: 54px;
+            width: 64px; /* Enfeite maior proporcionalmente (antes era 54px) */
+            height: 64px;
             object-fit: contain;
             filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.4));
         }
