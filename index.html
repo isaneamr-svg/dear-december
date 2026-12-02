@@ -31,7 +31,7 @@
         }
 
         .pagina-inicial .arvore {
-            margin: 15px auto;
+            margin: 10px auto;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -41,38 +41,38 @@
         .pagina-inicial .arvore img {
             display: block;
             width: 100%;
-            max-width: 330px;
-            max-height: 440px;
+            max-width: 320px;
+            max-height: 420px;
             object-fit: contain;
         }
 
-        /* Estilo do Timer para o Natal */
+        /* Estilo elegante para o timer */
         .contador-natal {
             text-align: center;
-            margin: 10px 0;
+            margin: 12px 0 20px 0;
             font-family: Georgia, serif;
         }
 
         .contador-natal .rotulo-timer {
-            font-size: 13px;
-            letter-spacing: 1px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             color: #FFF0D5;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             opacity: 0.85;
         }
 
         .contador-natal .tempo-timer {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: bold;
-            color: #F02D46; /* Vermelho destacado */
-            background: rgba(255, 240, 213, 0.1);
-            padding: 8px 16px;
+            color: #F02D46;
+            background: rgba(255, 240, 213, 0.08);
+            padding: 8px 20px;
             border-radius: 12px;
-            border: 1px solid rgba(245, 197, 66, 0.3);
+            border: 1px solid rgba(245, 197, 66, 0.25);
             display: inline-block;
             letter-spacing: 1px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
         }
 
         .pagina-inicial footer {
@@ -93,7 +93,6 @@
             <img src="./capa.PNG" alt="Árvore de Natal do Dear December">
         </div>
 
-        <!-- Área do Timer -->
         <div class="contador-natal">
             <div class="rotulo-timer">contagem regressiva para o natal</div>
             <div class="tempo-timer" id="timerNatal">carregando...</div>
@@ -109,7 +108,6 @@
 
     <script>
         function atualizarTimer() {
-            // Define o Natal de 2026 às 00:00:00 (horário do Brasil / -03:00)
             const dataNatal = new Date("2026-12-25T00:00:00-03:00").getTime();
             const agora = new Date().getTime();
             const diferenca = dataNatal - agora;
@@ -126,11 +124,9 @@
             const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
             const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
 
-            // Formata o texto bonitinho (ex: 22d 14h 32m 05s)
             elementoTimer.textContent = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
         }
 
-        // Atualiza a cada segundo
         setInterval(atualizarTimer, 1000);
         atualizarTimer();
     </script>
