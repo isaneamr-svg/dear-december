@@ -44,8 +44,13 @@
             align-items: center;
             justify-content: center;
             flex: 1;
-            font-size: 110px;
-            text-align: center;
+        }
+
+        .pagina-nome .arvore-escolhida img {
+            width: 100%;
+            max-width: 260px;
+            max-height: 380px;
+            object-fit: contain;
         }
 
         .pagina-nome .rodape-nome {
@@ -82,9 +87,7 @@
 
         <p class="texto-pertence">essa árvore pertence a</p>
 
-        <div class="arvore-escolhida" id="arvoreEscolhida">
-            🎄
-        </div>
+        <div class="arvore-escolhida" id="arvoreEscolhida"></div>
 
     </main>
 
@@ -111,13 +114,22 @@
 
         const cor = localStorage.getItem("dearDecemberCor");
 
-        if (cor) {
-            document.querySelector("#arvoreEscolhida").textContent = cor;
-        }
+        const arvoreEscolhida =
+            document.querySelector("#arvoreEscolhida");
 
         const botao = document.querySelector("#botaoCriar");
         const campoNome = document.querySelector("#nomeArvore");
         const aviso = document.querySelector("#aviso");
+
+        if (cor) {
+            const imagem = document.createElement("img");
+            imagem.src = "./" + cor;
+            imagem.alt = "Árvore escolhida";
+            arvoreEscolhida.appendChild(imagem);
+        } else {
+            aviso.textContent = "escolha uma árvore novamente!";
+            botao.disabled = true;
+        }
 
         botao.addEventListener("click", async () => {
 
@@ -158,7 +170,8 @@
             localStorage.setItem("dearDecemberCor", cor);
             localStorage.setItem("dearDecemberArvoreId", data.id);
 
-            window.location.href = "./arvore.html?id=" + data.id;
+            window.location.href =
+                "./arvore.html?id=" + data.id;
         });
     </script>
 
