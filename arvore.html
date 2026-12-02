@@ -57,7 +57,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: -4px;
+            gap: -8px; /* Menor espaçamento entre os enfeites */
             width: 100%;
             min-height: 44px;
             flex-direction: row-reverse;
@@ -67,8 +67,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 68px;
-            height: 68px;
+            width: 76px; /* Enfeites maiorzinhos */
+            height: 76px;
             padding: 0;
             border: none;
             background: transparent;
@@ -77,8 +77,8 @@
         }
 
         .enfeite-visual img {
-            width: 66px;
-            height: 66px;
+            width: 74px; /* Imagem do enfeite maior */
+            height: 74px;
             object-fit: contain;
             filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.45));
         }
@@ -258,24 +258,32 @@
         <h1 id="tituloArvore">carregando árvore...</h1>
 
         <div class="pagina-enfeites">
+
+            <!-- A árvore fica de fundo -->
             <div class="arvore-base" id="arvore"></div>
 
+            <!-- Camada de enfeites alinhada por cima da árvore (4, 3, 2, 1) -->
             <div class="camada-enfeites-sobreposta">
                 <div class="linha-enfeites" id="linhaTopo"></div>
                 <div class="linha-enfeites" id="linhaTerceira"></div>
                 <div class="linha-enfeites" id="linhaSegunda"></div>
                 <div class="linha-enfeites" id="linhaBase"></div>
             </div>
+
         </div>
 
         <div class="navegacao-arvores" id="navegacao" hidden>
+
             <button type="button" id="anterior" aria-label="Árvore anterior">
                 <span>‹</span>
             </button>
+
             <span id="numeroArvore">1 / 1</span>
+
             <button type="button" id="proxima" aria-label="Próxima árvore">
                 <span>›</span>
             </button>
+
         </div>
 
         <p class="contador-enfeites" id="contador">
@@ -287,28 +295,49 @@
     </main>
 
     <footer class="rodape-arvore">
+
         <button type="button" id="botaoEnfeite">
             deixar um enfeite
         </button>
+
         <button type="button" id="botaoCompartilhar" hidden>
             compartilhe sua árvore para obter enfeites
         </button>
+
         <button type="button" id="botaoCriarArvore" hidden>
             crie sua própria árvore
         </button>
+
     </footer>
 
     <div class="modal-fundo" id="modalFundo" hidden>
-        <div class="modal-mensagem" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
-            <button type="button" class="modal-fechar" id="fecharModal" aria-label="Fechar">
+
+        <div
+            class="modal-mensagem"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitulo"
+        >
+
+            <button
+                type="button"
+                class="modal-fechar"
+                id="fecharModal"
+                aria-label="Fechar"
+            >
                 ×
             </button>
+
             <div class="modal-enfeite" id="modalEnfeite"></div>
+
             <h2 class="modal-titulo" id="modalTitulo">
                 uma mensagem está esperando por você...
             </h2>
+
             <div id="conteudoModal"></div>
+
         </div>
+
     </div>
 
     <script type="module">
@@ -341,9 +370,12 @@
 
         const parametros = new URLSearchParams(window.location.search);
         const arvoreId = parametros.get("id");
+
         const modoTeste = parametros.get("teste") === "mensagem";
 
-        const dataLiberacao = new Date("2026-12-25T00:00:00-03:00");
+        const dataLiberacao = new Date(
+            "2026-12-25T00:00:00-03:00"
+        );
 
         const arquivosEnfeites = {
             azevinho: "azevinho.PNG",
@@ -364,12 +396,15 @@
 
         function mostrarDesenho(elemento, modelo) {
             elemento.replaceChildren();
+
             const arquivo = arquivosEnfeites[modelo];
 
             if (arquivo) {
                 const imagem = document.createElement("img");
+
                 imagem.src = arquivo;
                 imagem.alt = "Enfeite de Natal";
+
                 elemento.appendChild(imagem);
                 return;
             }
@@ -382,12 +417,17 @@
 
             itens.forEach((item) => {
                 const desenho = document.createElement("button");
+
                 desenho.type = "button";
                 desenho.className = "enfeite-visual";
 
                 mostrarDesenho(desenho, item.modelo);
 
-                desenho.setAttribute("aria-label", "Abrir mensagem deste enfeite");
+                desenho.setAttribute(
+                    "aria-label",
+                    "Abrir mensagem deste enfeite"
+                );
+
                 desenho.addEventListener("click", () => {
                     abrirMensagem(item);
                 });
@@ -401,7 +441,10 @@
             const itens = enfeites.slice(inicio, inicio + 10);
 
             if (modoTeste && enfeites.length === 0 && paginaAtual === 0) {
-                itens.push({ id: "previa", modelo: "bolinha" });
+                itens.push({
+                    id: "previa",
+                    modelo: "bolinha"
+                });
             }
 
             desenharLinha(linhaBase, itens.slice(0, 4));
@@ -409,28 +452,37 @@
             desenharLinha(linhaTerceira, itens.slice(7, 9));
             desenharLinha(linhaTopo, itens.slice(9, 10));
 
-            const totalPaginas = Math.max(1, Math.ceil(enfeites.length / 10));
+            const totalPaginas = Math.max(
+                1,
+                Math.ceil(enfeites.length / 10)
+            );
 
-            numeroArvore.textContent = (paginaAtual + 1) + " / " + totalPaginas;
+            numeroArvore.textContent =
+                (paginaAtual + 1) + " / " + totalPaginas;
 
             anterior.disabled = paginaAtual === 0;
             proxima.disabled = paginaAtual >= totalPaginas - 1;
+
             navegacao.hidden = totalPaginas <= 1;
 
             if (modoTeste) {
-                contador.textContent = "prévia de teste: toque no enfeite para abrir a mensagem.";
+                contador.textContent =
+                    "prévia de teste: toque no enfeite para abrir a mensagem.";
             } else if (enfeites.length === 0) {
-                contador.textContent = "sua árvore está pronta para receber enfeites!";
+                contador.textContent =
+                    "sua árvore está pronta para receber enfeites!";
             } else if (enfeites.length === 1) {
                 contador.textContent = "1 enfeite recebido";
             } else {
-                contador.textContent = enfeites.length + " enfeites recebidos";
+                contador.textContent =
+                    enfeites.length + " enfeites recebidos";
             }
         }
 
         function mostrarMensagemBloqueada() {
             modalTitulo.hidden = false;
-            modalTitulo.textContent = "uma mensagem está esperando por você...";
+            modalTitulo.textContent =
+                "uma mensagem está esperando por você...";
 
             conteudoModal.replaceChildren();
 
@@ -444,7 +496,8 @@
 
             const revelacao = document.createElement("p");
             revelacao.className = "modal-revelacao";
-            revelacao.textContent = "À meia-noite, a mensagem será revelada.";
+            revelacao.textContent =
+                "À meia-noite, a mensagem será revelada.";
 
             conteudoModal.append(abertura, data, revelacao);
         }
@@ -459,7 +512,8 @@
 
             const texto = document.createElement("p");
             texto.className = "modal-texto";
-            texto.textContent = "Que seu Natal seja cheio de amor, alegria e momentos inesquecíveis. Você merece tudo de mais bonito! ❤️";
+            texto.textContent =
+                "Que seu Natal seja cheio de amor, alegria e momentos inesquecíveis. Você merece tudo de mais bonito! ❤️";
 
             const avisoTeste = document.createElement("p");
             avisoTeste.className = "aviso-teste";
@@ -492,7 +546,8 @@
                 .single();
 
             if (error || !data) {
-                conteudoModal.textContent = "não foi possível carregar esta mensagem. tente novamente!";
+                conteudoModal.textContent =
+                    "não foi possível carregar esta mensagem. tente novamente!";
                 return;
             }
 
@@ -531,11 +586,13 @@
         });
 
         async function carregarArvore() {
+
             if (!arvoreId) {
                 titulo.textContent = "árvore não encontrada";
                 arvore.hidden = true;
                 botaoEnfeite.hidden = true;
-                aviso.textContent = "não encontramos o identificador desta árvore.";
+                aviso.textContent =
+                    "não encontramos o identificador desta árvore.";
                 return;
             }
 
@@ -549,7 +606,8 @@
                 titulo.textContent = "árvore não encontrada";
                 arvore.hidden = true;
                 botaoEnfeite.hidden = true;
-                aviso.textContent = "não foi possível carregar esta árvore.";
+                aviso.textContent =
+                    "não foi possível carregar esta árvore.";
                 return;
             }
 
@@ -565,27 +623,39 @@
 
             linkArvore = window.location.href;
 
-            const arvoreSalva = localStorage.getItem("dearDecemberArvoreId");
+            const arvoreSalva = localStorage.getItem(
+                "dearDecemberArvoreId"
+            );
+
             const souDona = arvoreSalva === arvoreId;
 
             botaoCompartilhar.hidden = !souDona;
             botaoCriarArvore.hidden = souDona;
 
-            const { data, error } = await supabase.rpc("obter_enfeites_visuais", {
-                p_arvore_id: arvoreId
-            });
+            const { data, error } = await supabase.rpc(
+                "obter_enfeites_visuais",
+                {
+                    p_arvore_id: arvoreId
+                }
+            );
 
             if (error) {
                 console.error(error);
-                aviso.textContent = "não foi possível carregar os enfeites.";
+                aviso.textContent =
+                    "não foi possível carregar os enfeites.";
                 return;
             }
 
             enfeites = data || [];
-            paginaAtual = Math.max(0, Math.ceil(enfeites.length / 10) - 1);
+
+            paginaAtual = Math.max(
+                0,
+                Math.ceil(enfeites.length / 10) - 1
+            );
 
             if (modoTeste) {
-                aviso.textContent = "modo de prévia ativado: as mensagens verdadeiras continuam protegidas.";
+                aviso.textContent =
+                    "modo de prévia ativado: as mensagens verdadeiras continuam protegidas.";
             }
 
             mostrarPagina();
@@ -607,7 +677,8 @@
 
         botaoEnfeite.addEventListener("click", () => {
             if (arvoreId) {
-                window.location.href = "./enfeite.html?id=" + encodeURIComponent(arvoreId);
+                window.location.href =
+                    "./enfeite.html?id=" + encodeURIComponent(arvoreId);
             }
         });
 
@@ -629,7 +700,8 @@
                 }
             } catch (erro) {
                 if (erro.name !== "AbortError") {
-                    aviso.textContent = "não foi possível compartilhar. tente novamente!";
+                    aviso.textContent =
+                        "não foi possível compartilhar. tente novamente!";
                 }
             }
         });
