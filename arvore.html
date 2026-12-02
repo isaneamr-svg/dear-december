@@ -8,11 +8,10 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* Container principal da árvore e enfeites */
         .pagina-enfeites {
             position: relative;
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
             margin: 15px auto;
             display: flex;
             flex-direction: column;
@@ -20,27 +19,25 @@
             justify-content: center;
         }
 
-        /* Imagem da árvore maior e centralizada */
         .arvore-base {
             display: flex;
             justify-content: center;
             align-items: center;
             width: 100%;
-            margin-top: 0;
         }
 
         .arvore-base img {
             display: block;
             width: 100%;
-            max-width: 320px; /* Aumentado para a árvore ficar maior */
-            max-height: 460px;
+            max-width: 310px;
+            max-height: 450px;
             object-fit: contain;
         }
 
-        /* Camada de enfeites posicionada exatamente por cima da árvore */
+        /* Camada para alinhar os enfeites exatamente por cima da árvore */
         .camada-enfeites-sobreposta {
             position: absolute;
-            top: 15px; /* Ajuste fino para alinhar no topo da árvore */
+            top: 10px;
             left: 0;
             width: 100%;
             height: 100%;
@@ -48,29 +45,28 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            gap: 12px; /* Espaço entre as fileiras de enfeites */
-            pointer-events: none; /* Permite clicar na árvore se precisar */
+            gap: 12px;
+            pointer-events: none;
         }
 
         .camada-enfeites-sobreposta * {
-            pointer-events: auto; /* Garante que os botões dos enfeites continuam clicáveis */
+            pointer-events: auto;
         }
 
         .linha-enfeites {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             width: 100%;
         }
 
-        /* Enfeites maiores e bem destacados */
         .enfeite-visual {
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 55px;
-            height: 55px;
+            width: 52px;
+            height: 52px;
             padding: 0;
             border: none;
             background: transparent;
@@ -79,10 +75,10 @@
         }
 
         .enfeite-visual img {
-            width: 58px; /* Enfeites maiores */
-            height: 58px;
+            width: 52px;
+            height: 52px;
             object-fit: contain;
-            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); /* Sombra para destacar no desenho */
+            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.3));
         }
 
         .enfeite-visual:active {
@@ -94,7 +90,7 @@
             align-items: center;
             justify-content: center;
             gap: 25px;
-            margin: 10px auto;
+            margin: 15px auto;
         }
 
         .navegacao-arvores button {
@@ -133,7 +129,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
             width: 100%;
             margin-top: auto;
             padding-bottom: calc(15px + env(safe-area-inset-bottom));
@@ -261,10 +257,10 @@
 
         <div class="pagina-enfeites">
 
-            <!-- A árvore fica embaixo -->
+            <!-- A árvore fica de fundo -->
             <div class="arvore-base" id="arvore"></div>
 
-            <!-- Os enfeites ficam em cima, organizados de cima para baixo (topo, 3ª, 2ª e base) -->
+            <!-- Camada de enfeites alinhada por cima da árvore -->
             <div class="camada-enfeites-sobreposta">
                 <div class="linha-enfeites" id="linhaTopo"></div>
                 <div class="linha-enfeites" id="linhaTerceira"></div>
@@ -562,4 +558,154 @@
                 conteudoModal.appendChild(remetente);
             }
 
-            const te
+            const texto = document.createElement("p");
+            texto.className = "modal-texto";
+            texto.textContent = data.mensagem;
+
+            conteudoModal.appendChild(texto);
+        }
+
+        function fecharJanela() {
+            modalFundo.hidden = true;
+        }
+
+        fecharModal.addEventListener("click", fecharJanela);
+
+        modalFundo.addEventListener("click", (evento) => {
+            if (evento.target === modalFundo) {
+                fecharJanela();
+            }
+        });
+
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape") {
+                fecharJanela();
+            }
+        });
+
+        async function carregarArvore() {
+
+            if (!arvoreId) {
+                titulo.textContent = "árvore não encontrada";
+                arvore.hidden = true;
+                botaoEnfeite.hidden = true;
+                aviso.textContent =
+                    "não encontramos o identificador desta árvore.";
+                return;
+            }
+
+            const { data: dadosArvore, error: erroArvore } = await supabase
+                .from("arvores")
+                .select("id, nome, cor")
+                .eq("id", arvoreId)
+                .single();
+
+            if (erroArvore || !dadosArvore) {
+                titulo.textContent = "árvore não encontrada";
+                arvore.hidden = true;
+                botaoEnfeite.hidden = true;
+                aviso.textContent =
+                    "não foi possível carregar esta árvore.";
+                return;
+            }
+
+            titulo.textContent = "árvore de " + dadosArvore.nome;
+
+            arvore.replaceChildren();
+
+            const imagemArvore = document.createElement("img");
+            imagemArvore.src = "./" + dadosArvore.cor;
+            imagemArvore.alt = "Árvore de " + dadosArvore.nome;
+
+            arvore.appendChild(imagemArvore);
+
+            linkArvore = window.location.href;
+
+            const arvoreSalva = localStorage.getItem(
+                "dearDecemberArvoreId"
+            );
+
+            const souDona = arvoreSalva === arvoreId;
+
+            botaoCompartilhar.hidden = !souDona;
+            botaoCriarArvore.hidden = souDona;
+
+            const { data, error } = await supabase.rpc(
+                "obter_enfeites_visuais",
+                {
+                    p_arvore_id: arvoreId
+                }
+            );
+
+            if (error) {
+                console.error(error);
+                aviso.textContent =
+                    "não foi possível carregar os enfeites.";
+                return;
+            }
+
+            enfeites = data || [];
+
+            paginaAtual = Math.max(
+                0,
+                Math.ceil(enfeites.length / 9) - 1
+            );
+
+            if (modoTeste) {
+                aviso.textContent =
+                    "modo de prévia ativado: as mensagens verdadeiras continuam protegidas.";
+            }
+
+            mostrarPagina();
+        }
+
+        anterior.addEventListener("click", () => {
+            if (paginaAtual > 0) {
+                paginaAtual--;
+                mostrarPagina();
+            }
+        });
+
+        proxima.addEventListener("click", () => {
+            if (paginaAtual < Math.ceil(enfeites.length / 9) - 1) {
+                paginaAtual++;
+                mostrarPagina();
+            }
+        });
+
+        botaoEnfeite.addEventListener("click", () => {
+            if (arvoreId) {
+                window.location.href =
+                    "./enfeite.html?id=" + encodeURIComponent(arvoreId);
+            }
+        });
+
+        botaoCriarArvore.addEventListener("click", () => {
+            window.location.href = "./criar.html";
+        });
+
+        botaoCompartilhar.addEventListener("click", async () => {
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: "minha árvore | dear december",
+                        text: "Venha deixar um enfeite na minha árvore de Natal!",
+                        url: linkArvore
+                    });
+                } else {
+                    await navigator.clipboard.writeText(linkArvore);
+                    aviso.textContent = "link da sua árvore copiado!";
+                }
+            } catch (erro) {
+                if (erro.name !== "AbortError") {
+                    aviso.textContent =
+                        "não foi possível compartilhar. tente novamente!";
+                }
+            }
+        });
+
+        carregarArvore();
+    </script>
+
+</body>
+</html>
