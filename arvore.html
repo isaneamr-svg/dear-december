@@ -11,7 +11,7 @@
         .pagina-enfeites {
             position: relative;
             width: 100%;
-            max-width: 450px; /* Aumentado para comportar a árvore maior */
+            max-width: 450px;
             margin: 30px auto 15px auto;
             display: flex;
             flex-direction: column;
@@ -29,15 +29,15 @@
         .arvore-base img {
             display: block;
             width: 100%;
-            max-width: 360px; /* Árvore maior (antes era 310px) */
-            max-height: 520px; /* Altura maior proporcional (antes era 450px) */
+            max-width: 360px;
+            max-height: 520px;
             object-fit: contain;
         }
 
         .camada-enfeites-sobreposta {
             position: absolute;
-            top: 45px; /* Ajustado proporcionalmente para a nova altura */
-            bottom: 55px; /* Ajustado proporcionalmente para a nova altura */
+            top: 50px;
+            bottom: 60px;
             left: 0;
             width: 100%;
             display: flex;
@@ -45,6 +45,9 @@
             align-items: center;
             justify-content: space-between;
             pointer-events: none;
+            /* Deixa os enfeites um pouco mais estreitos e concentrados no centro da árvore */
+            padding: 0 35px;
+            box-sizing: border-box;
         }
 
         .camada-enfeites-sobreposta * {
@@ -55,9 +58,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px; /* Pequeno ajuste no espaçamento para os enfeites maiores */
+            gap: 2px; /* Enfeites bem juntinhos, coladinhos uns nos outros */
             width: 100%;
-            min-height: 54px; /* Altura proporcional para as fileiras */
+            min-height: 46px; /* Altura menor para aproximar as fileiras (vibe aconchegante) */
             flex-direction: row-reverse;
         }
 
@@ -65,8 +68,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 64px; /* Botão maior proporcionalmente (antes era 54px) */
-            height: 64px;
+            width: 60px;
+            height: 60px;
             padding: 0;
             border: none;
             background: transparent;
@@ -75,10 +78,10 @@
         }
 
         .enfeite-visual img {
-            width: 64px; /* Enfeite maior proporcionalmente (antes era 54px) */
-            height: 64px;
+            width: 58px; /* Tamanho ótimo para ficarem bem preenchidos */
+            height: 58px;
             object-fit: contain;
-            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.4));
+            filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.45));
         }
 
         .enfeite-visual:active {
