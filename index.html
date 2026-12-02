@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* Força total para o telemóvel assumir o novo layout */
         body.pagina-inicial {
             justify-content: space-between !important;
             padding: 10px 0 20px 0 !important;
@@ -32,21 +31,23 @@
             margin: 0 0 5px 0 !important;
         }
 
-        /* Árvore maior e mais destacada */
+        /* Força a árvore/capa a ficar bem maior */
         .pagina-inicial .arvore {
             margin: 5px auto !important;
             width: 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
         }
 
         .pagina-inicial .arvore img {
             display: block !important;
             width: 100% !important;
-            max-width: 390px !important;
-            max-height: 480px !important;
+            max-width: 410px !important; /* Capa maior */
+            max-height: 520px !important; /* Altura maior */
             object-fit: contain !important;
         }
 
-        /* Timer mais abaixo, destacado e separado */
         .contador-natal {
             text-align: center !important;
             margin: 18px 0 5px 0 !important;
