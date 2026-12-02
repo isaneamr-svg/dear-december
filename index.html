@@ -9,77 +9,27 @@
 
     <style>
         body.pagina-inicial {
-            justify-content: flex-start;
+            justify-content: flex-start !important;
         }
 
         .pagina-inicial .conteudo {
             flex: 1;
-            padding: 30px 20px 20px;
+            padding: 20px 20px 10px !important;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
+            justify-content: flex-start !important;
         }
 
         .pagina-inicial h1 {
             text-align: center;
+            margin-bottom: 2px;
         }
 
         .pagina-inicial p {
             text-align: center;
-            margin-top: 4px;
-        }
-
-        /* Árvore maior */
-        .pagina-inicial .arvore {
-            margin: 5px auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-        }
-
-        .pagina-inicial .arvore img {
-            display: block;
-            width: 100%;
-            max-width: 370px; /* Árvore maior */
-            max-height: 480px; /* Altura maior para a árvore */
-            object-fit: contain;
-        }
-
-        /* Timer mais abaixo e afastado */
-        .contador-natal {
-            text-align: center;
-            margin: 20px 0 15px 0; /* Mais espaçamento acima e abaixo */
-            font-family: Georgia, serif;
-        }
-
-        .contador-natal .rotulo-timer {
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #FFF0D5;
-            margin-bottom: 6px;
-            opacity: 0.85;
-        }
-
-        .contador-natal .tempo-timer {
-            font-size: 21px;
-            font-weight: bold;
-            color: #F02D46;
-            background: rgba(255, 240, 213, 0.08);
-            padding: 8px 20px;
-            border-radius: 12px;
-            border: 1px solid rgba(245, 197, 66, 0.25);
-            display: inline-block;
-            letter-spacing: 1px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Botão sobe um pouco para equilibrar o espaço */
-        .pagina-inicial footer {
-            margin-top: auto;
-            padding-bottom: 25px;
+            margin-top: 0;
+            margin-bottom: 10px;
         }
     </style>
 </head>
@@ -92,18 +42,21 @@
 
         <p>onde cada mensagem torna o natal mais especial</p>
 
-        <div class="arvore">
-            <img src="./capa.PNG" alt="Árvore de Natal do Dear December">
+        <!-- Árvore bem maior -->
+        <div class="arvore" style="margin: 0 auto; display: flex; justify-content: center; align-items: center; width: 100%;">
+            <img src="./capa.PNG" alt="Árvore de Natal do Dear December" style="display: block; width: 100%; max-width: 410px; max-height: 520px; object-fit: contain;">
         </div>
 
-        <div class="contador-natal">
-            <div class="rotulo-timer">contagem regressiva para o natal</div>
-            <div class="tempo-timer" id="timerNatal">carregando...</div>
+        <!-- Timer afastado para baixo -->
+        <div class="contador-natal" style="text-align: center; margin: 25px 0 10px 0; font-family: Georgia, serif;">
+            <div style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #FFF0D5; margin-bottom: 6px; opacity: 0.85;">contagem regressiva para o natal</div>
+            <div id="timerNatal" style="font-size: 21px; font-weight: bold; color: #F02D46; background: rgba(255, 240, 213, 0.08); padding: 8px 20px; border-radius: 12px; border: 1px solid rgba(245, 197, 66, 0.25); display: inline-block; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);">carregando...</div>
         </div>
 
     </main>
 
-    <footer>
+    <!-- Botão puxado para cima -->
+    <footer style="margin-top: auto; padding-bottom: 30px;">
         <button onclick="window.location.href='criar.html'">
             criar minha árvore
         </button>
