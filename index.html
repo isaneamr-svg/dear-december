@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -14,7 +15,10 @@
         }
 
         .pagina-inicial .conteudo {
-            padding: 15px 15px 5px !important;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 40px 15px 5px !important;
             display: flex !important;
             flex-direction: column !important;
             align-items: center !important;
@@ -22,19 +26,21 @@
         }
 
         .pagina-inicial h1 {
-            font-size: 30px !important;
-            margin-bottom: 2px !important;
+            font-size: 38px !important;
+            margin-bottom: 5px !important;
+            margin-top: 15px !important;
         }
 
         .pagina-inicial p {
-            font-size: 13px !important;
+            font-size: 14px !important;
             margin: 0 0 5px 0 !important;
         }
 
-        /* Força a árvore/capa a ficar bem maior */
         .pagina-inicial .arvore {
-            margin: 5px auto !important;
+            margin: 5px auto 0 !important;
             width: 100% !important;
+            flex: 1;
+            min-height: 0;
             display: flex !important;
             justify-content: center !important;
             align-items: center !important;
@@ -43,33 +49,34 @@
         .pagina-inicial .arvore img {
             display: block !important;
             width: 100% !important;
-            max-width: 410px !important; /* Capa maior */
-            max-height: 520px !important; /* Altura maior */
+            max-width: 450px !important;
+            max-height: 560px !important;
+            height: 100% !important;
             object-fit: contain !important;
         }
 
         .contador-natal {
             text-align: center !important;
-            margin: 18px 0 5px 0 !important;
+            margin: 15px 0 20px 0 !important;
             font-family: Georgia, serif !important;
             width: 100% !important;
         }
 
         .contador-natal .rotulo-timer {
-            font-size: 11px !important;
+            font-size: 12px !important;
             letter-spacing: 1.5px !important;
             text-transform: uppercase !important;
             color: #FFF0D5 !important;
-            margin-bottom: 5px !important;
+            margin-bottom: 7px !important;
             opacity: 0.85 !important;
         }
 
         .contador-natal .tempo-timer {
-            font-size: 21px !important;
+            font-size: 22px !important;
             font-weight: bold !important;
             color: #F02D46 !important;
             background: rgba(255, 240, 213, 0.08) !important;
-            padding: 8px 20px !important;
+            padding: 9px 20px !important;
             border-radius: 12px !important;
             border: 1px solid rgba(245, 197, 66, 0.25) !important;
             display: inline-block !important;
